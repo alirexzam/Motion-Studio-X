@@ -1,0 +1,147 @@
+diff --git a/configs/data/quick_inference.yaml b/configs/data/quick_inference.yaml
+index 25f9886..f82c954 100644
+--- a/configs/data/quick_inference.yaml
++++ b/configs/data/quick_inference.yaml
+@@ -4,7 +4,7 @@ output_dataset_dir: &output_dataset_dir ./dataset_inference_clean
+ predict_dataset_config:
+   shuffle: False
+   batch_size: 1
+-  num_workers: 1
++  num_workers: 0
+   pin_memory: False
+   persistent_workers: False
+   datapath_config:
+diff --git a/configs/model/unirig_ar_350m_1024_81920_float32.yaml b/configs/model/unirig_ar_350m_1024_81920_float32.yaml
+index 7b5a83e..6b8e9d5 100644
+--- a/configs/model/unirig_ar_350m_1024_81920_float32.yaml
++++ b/configs/model/unirig_ar_350m_1024_81920_float32.yaml
+@@ -1,12 +1,12 @@
+ __target__: unirig_ar
+ llm:
+-  pretrained_model_name_or_path: facebook/opt-350m
++  pretrained_model_name_or_path: ../opt
+   n_positions: 3076
+   max_position_embeddings: 3076
+   hidden_size: 1024
+   word_embed_proj_dim: 1024
+   do_layer_norm_before: True
+-  _attn_implementation: flash_attention_2
++  _attn_implementation: sdpa
+ 
+ mesh_encoder:
+   __target__: michelangelo_encoder
+diff --git a/configs/model/unirig_skin.yaml b/configs/model/unirig_skin.yaml
+index e13e1bb..a80cb4b 100644
+--- a/configs/model/unirig_skin.yaml
++++ b/configs/model/unirig_skin.yaml
+@@ -1,6 +1,6 @@
+ __target__: unirig_skin
+ 
+-num_train_vertex: 512 # increase this for faster speed at the cost of memory
++num_train_vertex: 128 # increase this for faster speed at the cost of memory
+ num_heads: 16
+ feat_dim: 768
+ grid_size: 0.005
+@@ -13,6 +13,7 @@ voxel_mask: 3.0
+ mesh_encoder:
+   # vertex groups are handled in model
+   __target__: ptv3obj
++  enable_flash: False
+   pretrained_path: ~
+   freeze_encoder: False
+   in_channels: 9
+@@ -49,4 +50,4 @@ global_encoder:
+   flash: True
+   supervision_type: sdf
+   query_method: False
+-  token_num: 1024
+\ No newline at end of file
++  token_num: 1024
+diff --git a/run.py b/run.py
+index ba04598..e1f3383 100644
+--- a/run.py
++++ b/run.py
+@@ -237,7 +237,7 @@ if __name__ == "__main__":
+ 
+     # set ckpt path
+     resume_from_checkpoint = task.get('resume_from_checkpoint', None)
+-    resume_from_checkpoint = download(resume_from_checkpoint)
++    resume_from_checkpoint = '../skin-inference.ckpt' if '/skin/' in resume_from_checkpoint else os.path.join('../UniRig',resume_from_checkpoint)
+     if trainer_config.get('strategy', None) == "fsdp":
+         strategy = FSDPStrategy(
+             # Enable activation checkpointing on these layers
+@@ -264,4 +264,4 @@ if __name__ == "__main__":
+     elif mode == 'validate':
+         trainer.validate(system, datamodule=data, ckpt_path=resume_from_checkpoint)
+     else:
+-        assert 0
+\ No newline at end of file
++        assert 0
+diff --git a/src/model/pointcept/models/PTv3Object.py b/src/model/pointcept/models/PTv3Object.py
+index 5006353..310520b 100644
+--- a/src/model/pointcept/models/PTv3Object.py
++++ b/src/model/pointcept/models/PTv3Object.py
+@@ -216,14 +216,8 @@ class SerializedAttention(PointModule):
+             if self.upcast_attention:
+                 q = q.float()
+                 k = k.float()
+-            attn = (q * self.scale) @ k.transpose(-2, -1)  # (N', H, K, K)
+-            if self.enable_rpe:
+-                attn = attn + self.rpe(self.get_rel_pos(point, order))
+-            if self.upcast_softmax:
+-                attn = attn.float()
+-            attn = self.softmax(attn)
+-            attn = self.attn_drop(attn).to(qkv.dtype)
+-            feat = (attn @ v).transpose(1, 2).reshape(-1, C)
++            assert not self.enable_rpe
++            feat = torch.nn.functional.scaled_dot_product_attention(q,k,v,scale=self.scale).transpose(1,2).reshape(-1,C)
+         else:
+             feat = flash_attn.flash_attn_varlen_qkvpacked_func(
+                 qkv.half().reshape(-1, 3, H, C // H),
+@@ -661,4 +655,4 @@ def get_encoder(pretrained_path: Union[str, None]=None, freeze_encoder: bool=Fal
+         for name, param in point_encoder.named_parameters():
+             if 'res_linear' not in name and 'qknorm' not in name:
+                 param.requires_grad = False
+-    return point_encoder
+\ No newline at end of file
++    return point_encoder
+diff --git a/src/model/unirig_skin.py b/src/model/unirig_skin.py
+index bade115..1b667c9 100644
+--- a/src/model/unirig_skin.py
++++ b/src/model/unirig_skin.py
+@@ -7,7 +7,21 @@ from typing import Dict, List
+ from transformers import AutoModelForCausalLM, AutoConfig
+ import math
+ import torch_scatter
+-from flash_attn.modules.mha import MHA
++class MHA(nn.Module):
++    """PyTorch SDPA fallback for the cross-attention weights on Windows."""
++    def __init__(self,embed_dim,num_heads,cross_attn):
++        super().__init__()
++        assert cross_attn
++        self.heads=num_heads
++        self.Wq=nn.Linear(embed_dim,embed_dim)
++        self.Wkv=nn.Linear(embed_dim,2*embed_dim)
++        self.out_proj=nn.Linear(embed_dim,embed_dim)
++    def forward(self,x,x_kv):
++        b,t,c=x.shape
++        q=self.Wq(x).reshape(b,t,self.heads,-1).transpose(1,2)
++        k,v=self.Wkv(x_kv).reshape(b,-1,2,self.heads,c//self.heads).unbind(2)
++        y=F.scaled_dot_product_attention(q,k.transpose(1,2),v.transpose(1,2))
++        return self.out_proj(y.transpose(1,2).reshape(b,t,c))
+ 
+ from .spec import ModelSpec, ModelInput
+ from .parse_encoder import MAP_MESH_ENCODER, get_mesh_encoder
+diff --git a/configs/system/ar_inference_articulationxl.yaml b/configs/system/ar_inference_articulationxl.yaml
+index 87fab78..1c9ebb3 100644
+--- a/configs/system/ar_inference_articulationxl.yaml
++++ b/configs/system/ar_inference_articulationxl.yaml
+@@ -3,7 +3,7 @@ val_interval: 1
+ generate_kwargs:
+   max_new_tokens: 2048
+   num_return_sequences: 1
+-  num_beams: 15
++  num_beams: 4
+   do_sample: True
+   top_k: 5
+   top_p: 0.95

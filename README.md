@@ -33,6 +33,10 @@ To share a dedicated SDK folder across projects or keep skills local to one proj
 
 Reruns refresh extracted files and reinstall this checkout's npm dependencies. Keep your work outside these folders. Existing skill edits are preserved. You can combine `-Native` with `-SkipSkills`. Use `-SkillsOnly` separately.
 
+## Character tools
+
+[Character setup and commercial-use notes](characters/README.md) cover MediaPipe Pose, MakeHuman through MPFB, Blender Hair Curves, MetaHuman Creator, IK Retargeter and UniRig. Use `-Characters` for the desktop tools and Pose, and `-UniRig` for the separate NVIDIA environment. These are independent installer modes. The Hand Landmarker model is restricted to a separate opt-in evaluation setup pending license confirmation. No application or game project is created.
+
 ## Standard tools
 
 | Tool | Installed version | When to use it |
