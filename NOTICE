@@ -1,0 +1,12 @@
+Motion Studio X setup kit
+Copyright 2026 Motion Studio X contributors
+
+The Apache License 2.0 covers original setup scripts, documentation,
+configuration and tests in this repository. It does not grant rights
+to a future editor, game projects, third-party tools, models, skills
+or services. Their respective licenses and terms continue to apply.
+
+UniRig and Pointcept excerpts in characters/windows.patch retain their
+MIT notices in characters/UniRig-LICENSE.txt and characters/Pointcept-LICENSE.txt.
+See characters/MediaPipe.md and markers/Notices.md for additional credits
+and the locations of the license files copied during installation.

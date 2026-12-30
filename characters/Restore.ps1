@@ -1,4 +1,4 @@
-param([string]$Root, [switch]$Characters, [switch]$HandModel, [switch]$UniRig,
+param([string]$Root, [switch]$Characters, [switch]$DesktopOnly, [switch]$HandModel, [switch]$UniRig,
       [string]$Blender, [string]$Engine, [string]$Uv, [switch]$VerifyOnly)
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
@@ -7,7 +7,7 @@ function Confirm-Asset($name,$url,$hash) {
     $file = Join-Path $base $name
     if (!(Test-Path $file) -and !$VerifyOnly) {
         New-Item -ItemType Directory -Force (Split-Path $file) | Out-Null
-        & curl.exe -fSL --retry 3 --silent --show-error $url -o "$file.part"
+        & curl.exe -fSL --retry 3 --retry-all-errors --silent --show-error $url -o "$file.part"
         if ($LASTEXITCODE -or (Get-FileHash "$file.part").Hash -ne $hash) { throw "Invalid download for $name" }
         Move-Item "$file.part" $file
     }
@@ -19,9 +19,15 @@ function Restore-Python($name,$extraArgs) {
     $python = "$dir/Scripts/python.exe"
     if (!$VerifyOnly) {
         if (!(Test-Path $python)) { & $Uv venv --python 3.11 $dir }
+        if ($name -eq 'landmarks') {
+            . "$PSScriptRoot/../Repair-OpenCV.ps1"
+            Repair-OpenCV -Python $python -Uv $Uv
+        }
         & $Uv pip install --python $python -r "$PSScriptRoot/$name.txt" @extraArgs
     }
     if (!(Test-Path $python)) { throw "Missing $python" }
+    & $python -B "$PSScriptRoot/../Check-Packages.py" "$PSScriptRoot/$name.txt"
+    if ($LASTEXITCODE) { throw "Package check failed in $dir" }
 }
 if ($Characters -or $HandModel) {
     $google = 'https://storage.googleapis.com/mediapipe-models'
@@ -48,7 +54,7 @@ if ($Characters -or $HandModel) {
     }
     & "$base/landmarks/Scripts/python.exe" -B "$PSScriptRoot/check.py" $base
 }
-if ($Characters) {
+if ($Characters -or ($DesktopOnly -and $VerifyOnly)) {
     $hash = 'c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad'
     Confirm-Asset mpfb.zip "https://extensions.blender.org/download/sha256:$hash/add-on-mpfb-v2.0.18.zip" $hash
     if (!$Blender) { $Blender = 'blender' }

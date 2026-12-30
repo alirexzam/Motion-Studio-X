@@ -4,9 +4,11 @@ A reusable **Windows x64 setup kit** for 3D artists, animators and developers. U
 
 [Installation](#installation) · [Standard tools](#standard-tools) · [Native libraries](#native-libraries) · [Codex skills](#codex-skills) · [Optional integrations](#optional-integrations) · [Verification](#verification)
 
+The original setup kit is licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for scope and credits. Third-party downloads, model weights, skills, services and engine components retain their own terms.
+
 ## Installation
 
-Use **PowerShell 7**. Clone with Git or extract the repository ZIP. The first install needs internet access. Standard and native installs also require Node.js with npm. Skills alone need neither Node.js nor a C++ compiler.
+Use **PowerShell 7.4 or later**. Clone with Git or extract the repository ZIP. The first install needs internet access. Standard and native installs also require Node.js with npm. Skills alone need neither Node.js nor a C++ compiler.
 
 ~~~powershell
 git clone https://github.com/alirexzam/Motion-Studio-X.git
@@ -106,13 +108,30 @@ Speech and Transcribe use the Python `openai` package and a locally configured `
 
 ## Verification
 
+Run from the repository folder. Repeat any custom `-Root`, `-SkillsRoot` and `-Uv` paths. Use the same Blender profile used for installation.
+
 ~~~powershell
+# Standard kit and any detected optional groups
+./Setup.ps1 -VerifyAll
+
+# Require every group, even if an entire folder went missing
+./Setup.ps1 -VerifyAll -Native -Markers -Characters -UniRig `
+    -Blender 'D:/Blender/blender.exe' -Engine 'D:/UE_5.9/Engine'
+
+# Selective checks
 ./Setup.ps1 -VerifyOnly
 ./Setup.ps1 -SkillsOnly -VerifyOnly
+./Setup.ps1 -Native -VerifyOnly
 ~~~
 
-The first command checks the five cached ZIP files and the ten skills. The second checks only the skills. Repeat any custom `-Root` or `-SkillsRoot` used during installation. Verification is read-only and does not launch editors, test accounts, inspect npm packages or rebuild native code.
+`-VerifyAll` checks all ten skills, the locked Three.js import, five ZIP checksums and a representative extracted file per ZIP. It also checks native SDK files and runs the compiled smoke test, exercises synthetic marker calibration, runs both MediaPipe models, verifies MPFB in background Blender, reads Unreal plugin descriptors and checks UniRig weights, imports and CUDA availability when those groups are present. Supply `-Engine` for desktop checks and `-Blender` if Blender is outside PATH. Python groups need uv for dependency checks.
 
+Each group reports PASS, FAIL, SKIP or WARN. A failure returns a nonzero exit code after the other groups run. Missing optional groups are skipped unless requested. The pinned UniRig bpy wheel can report a platform tag mismatch. This is a warning only when the import and CUDA checks pass and uv reports that single issue. Verification runs installed code without installing, rebuilding, opening the camera or testing online accounts. Only verify trusted folders. Use selective checks for standalone installations.
+
+`-VerifyOnly` checks standard tools and skills by default. Add `-Native` to include native SDKs. Other selective switches follow their installation modes.
+
+- **OpenCV conflict** � Rerun `./Setup.ps1 -HandModel` or `./Setup.ps1 -Markers` with the affected root. Setup removes overlapping OpenCV wheels in that dedicated environment and restores the pinned GUI-enabled contrib wheel. Verification reports conflicts without repairing them.
+- **Interrupted character download** � Rerun the same command. Setup retries transfers and validates each asset before use.
 - **Missing or modified skill** — Back up the affected folder outside the skills directory, then run `./Setup.ps1 -SkillsOnly` to restore the pinned files.
 - **Archive checksum mismatch** — Move the affected ZIP out of the tools folder and rerun setup to download a fresh copy.
 - **Native build** — A successful `-Native` run prints five OK lines for Jolt, ozz, Recast, meshoptimizer and FastNoise. The installer adds the FastNoise DLL folder to PATH for the test process only.

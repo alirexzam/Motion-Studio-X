@@ -2,26 +2,31 @@
   {
     "tool": "FastNoise2",
     "url": "https://github.com/Auburn/FastNoise2/releases/download/v1.1.1/FastNoise2-v1.1.1-Win64-MSVC.zip",
-    "sha256": "e6513ca17aaabc1f78dc32c0eaf7628c7b55b303145127808f7c51d9088c53d9"
+    "sha256": "e6513ca17aaabc1f78dc32c0eaf7628c7b55b303145127808f7c51d9088c53d9",
+    "entry": "FastNoise2/bin/FastNoise.dll"
   },
   {
     "tool": "material-maker",
     "url": "https://github.com/RodZill4/material-maker/releases/download/1.8/material_maker_1_8_windows.zip",
-    "sha256": "4dc604a09b8f2143f429aaba42e0829a83137c4e8b0d91b79d610c542c5ee9ff"
+    "sha256": "4dc604a09b8f2143f429aaba42e0829a83137c4e8b0d91b79d610c542c5ee9ff",
+    "entry": "material_maker_1_8_windows/material_maker.exe"
   },
   {
     "tool": "meshoptimizer",
     "url": "https://github.com/zeux/meshoptimizer/releases/download/v1.3/gltfpack-windows.zip",
-    "sha256": "f6e9c09d66af23da3da71b86f0652d2413e81c734e0aecd1cd3d0e6e6e8645c0"
+    "sha256": "f6e9c09d66af23da3da71b86f0652d2413e81c734e0aecd1cd3d0e6e6e8645c0",
+    "entry": "gltfpack.exe"
   },
   {
     "tool": "Terrain3D",
     "url": "https://github.com/TokisanGames/Terrain3D/releases/download/v1.1.0-stable/Terrain3D_v1.1.0-stable.zip",
-    "sha256": "51b78bc758f5759cbc8eaaab14e5cf4e8661717e265fdd760f5abf945f15b243"
+    "sha256": "51b78bc758f5759cbc8eaaab14e5cf4e8661717e265fdd760f5abf945f15b243",
+    "entry": "addons/terrain_3d/plugin.cfg"
   },
   {
     "tool": "WickedEngine",
     "url": "https://github.com/turanszkij/WickedEngine/releases/download/v0.72.156/Wicked.Engine.zip",
-    "sha256": "ae17cb75ce0425fb92c790a7f9274e403f96f2a821ec0292ac255e5c20034e24"
+    "sha256": "ae17cb75ce0425fb92c790a7f9274e403f96f2a821ec0292ac255e5c20034e24",
+    "entry": "Editor_Windows.exe"
   }
 ]

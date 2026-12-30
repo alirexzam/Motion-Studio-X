@@ -1,6 +1,6 @@
 # Character tools on Windows
 
-Run these commands from the repository root in PowerShell 7. These modes run independently of the standard setup. They use `<Root>/characters` (default `.tools/characters`). Use a dedicated root outside your project for reuse. Keep that folder private.
+Run these commands from the repository root in PowerShell 7.4 or later. These modes run independently of the standard setup. They use `<Root>/characters` (default `.tools/characters`). Use a dedicated root outside your project for reuse. Keep that folder private.
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and Git. The installer asks uv for Python 3.11. Pass `-Uv` with the full executable path if needed. Install [Blender](https://www.blender.org/download/) and a licensed [Unreal Engine](https://www.unrealengine.com/download) with MetaHuman Creator Core Data separately. Tested with Blender 5.3 and UE 5.9. Adjust both paths below.
 

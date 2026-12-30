@@ -1,6 +1,6 @@
 # AprilTag, ArUco and camera calibration
 
-This optional Windows x64 installer runs separately from the standard tools. Use PowerShell 7.3 or later, Git, CMake, Visual Studio 2022 with Desktop development with C++ and the Windows SDK, and [uv](https://docs.astral.sh/uv/getting-started/installation/). The first run needs internet access. Pass `-Uv 'D:/Tools/uv.exe'` if uv is outside PATH.
+This optional Windows x64 installer runs separately from the standard tools. Use PowerShell 7.4 or later, Git, CMake, Visual Studio 2022 with Desktop development with C++ and the Windows SDK, and [uv](https://docs.astral.sh/uv/getting-started/installation/). The first run needs internet access. Pass `-Uv 'D:/Tools/uv.exe'` if uv is outside PATH.
 
 From the repository root, choose a dedicated folder to share across projects. Omitting `-Root` uses the repository's ignored `.tools` directory.
 

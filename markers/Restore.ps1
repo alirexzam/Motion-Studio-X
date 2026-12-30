@@ -22,8 +22,11 @@ if (!$VerifyOnly) {
     cmake -S $src -B $build -G 'Visual Studio 17 2022' -A x64 -DBUILD_PYTHON_WRAPPER=OFF -DBUILD_EXAMPLES=ON -DBUILD_SHARED_LIBS=ON "-DCMAKE_INSTALL_PREFIX=$sdk"
     cmake --build $build --config Release --target INSTALL --parallel 4
     if (!(Test-Path $python)) { & $Uv venv --python 3.11 "$base/python" }
+    . "$PSScriptRoot/../Repair-OpenCV.ps1"
+    Repair-OpenCV -Python $python -Uv $Uv
     & $Uv pip install --python $python -r "$PSScriptRoot/requirements.txt"
 }
+& $python -B "$PSScriptRoot/../Check-Packages.py" "$PSScriptRoot/requirements.txt"
 foreach ($item in 'bin/apriltag.dll','bin/apriltag_demo.exe','lib/apriltag.lib','include/apriltag/apriltag.h') {
     if (!(Test-Path "$sdk/$item" -PathType Leaf)) { throw "Missing $item" }
 }
