@@ -26,3 +26,18 @@ report = env_report.run()
 if not expected or not report["ok"]:
     raise RuntimeError("Blender tool discovery failed")
 print(f"Verified {len(expected)} Blender tools in Blender {report['blender']}")
+
+# Regression: extracting an ordinary skeleton must not register the persistent
+# Rigify versioning callback that can outlive its RNA properties after reset.
+import bpy
+
+sys.path.insert(0, str(root / "blender-character-rigging/scripts"))
+import rigify_build
+
+before = tuple(bpy.app.handlers.load_post)
+bpy.ops.object.armature_add()
+armature = bpy.context.object
+result = rigify_build.run(rig=armature.name, game_skel=True)
+if not result["game_skeleton"] or tuple(bpy.app.handlers.load_post) != before:
+    raise RuntimeError("Skeleton extraction changed file-load callbacks")
+print("Standalone skeleton extraction OK")

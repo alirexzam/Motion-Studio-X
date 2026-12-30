@@ -155,7 +155,9 @@ def game_skeleton(rig, strip=True):
 def run(add=None, metarig=None, fit=None, no_face=False, generate=False, game_skel=False,
         rig=None, strip_prefix=True, **_):
     bx.object_mode()
-    _ensure_rigify()
+    # Skeleton extraction uses ordinary armatures. Avoid persistent Rigify load handlers.
+    if add:
+        _ensure_rigify()
     out = {"ok": True}
     meta = bx.resolve_object(metarig) if metarig else None
     if add:

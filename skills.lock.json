@@ -214,7 +214,8 @@
       {
         "path": "scripts/rigify_build.py",
         "local": "third-party/blender-skills/blender-character-rigging/scripts/rigify_build.py",
-        "sha256": "B9FA03D19002B7646DD091A4555FEEB281530042973CE4F3A230DD0B27A3A06D"
+        "sha256": "5086F8D8D0CEEAAC869DC14BB9813D23023E0FC1F90CA32D2197E5B8D881E369",
+        "previousSha256": "B9FA03D19002B7646DD091A4555FEEB281530042973CE4F3A230DD0B27A3A06D"
       },
       {
         "path": "scripts/stress_poses.py",

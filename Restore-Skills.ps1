@@ -18,6 +18,24 @@ foreach ($skill in $skills) {
         Write-Host "Verified $target"
         continue
     }
+    # Upgrade only a byte-identical prior release. Preserve local edits and unrelated files.
+    if (!$VerifyOnly -and (Test-Path -LiteralPath $target)) {
+        foreach ($file in $skill.files) {
+            if (!$file.previousSha256) { continue }
+            $path = Join-Path $target $file.path
+            if (!(Test-Path -LiteralPath $path -PathType Leaf) -or
+                (Get-FileHash -LiteralPath $path).Hash -ne $file.previousSha256) { continue }
+            $tmp = "$path.$([guid]::NewGuid()).tmp"
+            try {
+                Copy-Item -LiteralPath (Join-Path $PSScriptRoot $file.local) -Destination $tmp
+                if ((Get-FileHash -LiteralPath $tmp).Hash -ne $file.sha256) { throw "Invalid upgrade for $path" }
+                [IO.File]::Move($tmp, $path, $true)
+            } finally {
+                if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp }
+            }
+        }
+        if (Test-SkillFiles $target $skill) { Write-Host "Updated $target"; continue }
+    }
     if ($VerifyOnly -or (Test-Path -LiteralPath $target)) {
         $conflicts += $target
         continue

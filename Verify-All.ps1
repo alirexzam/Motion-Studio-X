@@ -16,11 +16,7 @@ function Test-Dependencies($folder) {
     $PSNativeCommandUseErrorActionPreference = $false
     $log = (& $Uv pip check --python "$Root/$folder/Scripts/python.exe" 2>&1 | Out-String)
     if (!$LASTEXITCODE) { return }
-    # The pinned Blender wheel imports successfully but reports a mismatched tag.
-    if ($folder -eq 'characters/rig' -and $log -match 'Found 1 incompatibility\s+The package .bpy. was built for a different platform\s*$') {
-        Write-Warning $log
-        $results['UniRig'] = 'WARN'
-    } else { throw $log }
+    throw $log
 }
 function Test-Installed($paths) {
     foreach ($path in $paths) { if (Test-Path -LiteralPath "$Root/$path") { return $true } }
@@ -53,7 +49,6 @@ Invoke-Check 'Blender and Unreal' $desktop {
 }
 Invoke-Check 'UniRig' $rig {
     & $restore -Root $Root -UniRig -Uv $Uv -VerifyOnly
-    Test-Dependencies 'characters/rig'
 }
 foreach ($key in $results.Keys) { Write-Host "[$($results[$key])] $key" }
 if ($results.Values -contains 'FAIL') { throw 'Verification failed. Review the warnings above.' }

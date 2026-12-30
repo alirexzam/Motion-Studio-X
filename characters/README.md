@@ -45,7 +45,7 @@ For an existing installation, run setup once without `-VerifyOnly` to add any mi
 
 Use an NVIDIA GPU with a CUDA 12.4 compatible driver. Tested on an RTX 3080 with 10 GB VRAM. Allow tens of GB of disk space for Python, caches, the two checkpoints (5.8 GB combined) and extracted weights. The unmodified checkout is in `UniRig`. Run inference in `win-test` with `rig/Scripts/python.exe`. The Windows patch uses PyTorch attention, four skeleton search beams, smaller vertex batches and local checkpoint paths. The local OPT architecture configuration loads no Meta OPT weights. Git LFS sample files are skipped. Use input assets you own.
 
-The model and extension downloads are SHA-256 checked. Python versions are pinned separately in landmarks.txt and rig.txt. The Windows bpy wheel can report inconsistent Python version metadata, so setup checks imports directly. If a pinned hash fails, investigate before replacing a cached file. Use a fresh root for an interrupted Git checkout.
+The model and extension downloads are SHA-256 checked. Python versions are pinned separately in landmarks.txt and rig.txt. The [Windows bpy 4.2.0 wheel](https://pypi.org/project/bpy/4.2.0/#files) for CPython 3.11 contains a CPython 3.9 tag in WHEEL. In the dedicated rig environment, setup verifies the official binary hash, interpreter, package metadata and Blender runtime, then corrects the installed tag and its RECORD entry. It leaves the binary and download cache untouched. Verification runs uv pip check and rejects any mismatch without changing files. Rerun `-UniRig` with the original root and uv path to upgrade. If a pinned hash fails, investigate before replacing a cached file. Use a fresh root for an interrupted Git checkout.
 
 ## UniRig on a memory-constrained GPU
 

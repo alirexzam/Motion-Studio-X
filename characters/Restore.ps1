@@ -100,6 +100,10 @@ if ($UniRig) {
     Push-Location $base
     try {
         $py = "$base/rig/Scripts/python.exe"
+        $repairArgs = @()
+        if (!$VerifyOnly) { $repairArgs += '--repair' }
+        & $py -B "$PSScriptRoot/check-bpy.py" @repairArgs
+        & $Uv pip check --python $py
         & $py -B -c "import torch, bpy, torch_scatter, torch_cluster, spconv.pytorch, transformers, lightning; assert torch.cuda.is_available(); print(torch.cuda.get_device_name())"
         if (!$VerifyOnly) {
             New-Item -ItemType Directory -Force opt | Out-Null

@@ -19,7 +19,8 @@ All 28 skill packages, including the shared Python helper,
 are distributed under the MIT license in third-party/blender-skills/LICENSE.
 Each installation includes that license. Motion Studio X renamed the
 animation package to blender-motion-retargeting, adjusted its description,
-display name and references, and stores identical helper files once.
+display name and references, and stores identical helper files once. The rigging helper now enables
+Rigify only for metarig creation or control rig generation.
 
 The example extension in blender-addon-development/assets/addon_template
 declares SPDX:GPL-3.0-or-later in blender_manifest.toml. The setup kit
