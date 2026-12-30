@@ -15,7 +15,8 @@ expected = {}
 for skill in skills:
     for item in skill["files"]:
         path = Path(item["path"])
-        if item.get("local") and path.suffix == ".py" and path.stem not in ("_bpyx", "run_in_blender"):
+        if (item.get("local") and path.parent == Path("scripts") and path.suffix == ".py"
+                and path.stem not in ("_bpyx", "run_in_blender")):
             expected[path.stem] = root / skill["name"] / path
 for name, path in expected.items():
     if catalog.get(name) != path:

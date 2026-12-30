@@ -627,5 +627,350 @@
         "sha256": "D81D0037E3A29A01CCFEFAAE420D5BA73E905CABF3995700E9075C7205C06CC5"
       }
     ]
+  },
+  {
+    "name": "blender-camera-framing",
+    "source": "https://github.com/EL4CTEO/blender-skills/tree/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-camera-framing",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "local": "third-party/blender-skills/blender-camera-framing/SKILL.md",
+        "sha256": "B877EBE463DC5A6297D52E284118ACA61FAD0990D91B360EF2380ED0DA5B0BB8"
+      },
+      {
+        "path": "agents/openai.yaml",
+        "local": "third-party/blender-skills/blender-camera-framing/agents/openai.yaml",
+        "sha256": "6DB1234A6E3AEE8C29FF903E58C2E39B7A97E99CEDC0D853A085FB4F3CAD5652"
+      },
+      {
+        "path": "scripts/_bpyx.py",
+        "local": "third-party/blender-skills/scripts/_bpyx.py",
+        "sha256": "625F34054E3888603230EE144815790190BD21153AF5F38B5CD9F272C3C620A3"
+      },
+      {
+        "path": "scripts/camera_frame.py",
+        "local": "third-party/blender-skills/blender-camera-framing/scripts/camera_frame.py",
+        "sha256": "792BFDD22378F8D0D023EA896463C29AD43F6A2E5744217C30A6FCA2BCE88EA7"
+      },
+      {
+        "path": "LICENSE",
+        "local": "third-party/blender-skills/LICENSE",
+        "sha256": "D81D0037E3A29A01CCFEFAAE420D5BA73E905CABF3995700E9075C7205C06CC5"
+      }
+    ]
+  },
+  {
+    "name": "blender-lighting-lookdev",
+    "source": "https://github.com/EL4CTEO/blender-skills/tree/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-lighting-lookdev",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "local": "third-party/blender-skills/blender-lighting-lookdev/SKILL.md",
+        "sha256": "90D9B540939E4F85F2F1E56B435656777D8DA6ACC536DEC2234A60592EFC82D2"
+      },
+      {
+        "path": "agents/openai.yaml",
+        "local": "third-party/blender-skills/blender-lighting-lookdev/agents/openai.yaml",
+        "sha256": "60608F8CF653600A4481F1A8D4220BA98099895A6A780CACF3B57479FC128AA1"
+      },
+      {
+        "path": "scripts/_bpyx.py",
+        "local": "third-party/blender-skills/scripts/_bpyx.py",
+        "sha256": "625F34054E3888603230EE144815790190BD21153AF5F38B5CD9F272C3C620A3"
+      },
+      {
+        "path": "scripts/turntable.py",
+        "local": "third-party/blender-skills/blender-lighting-lookdev/scripts/turntable.py",
+        "sha256": "16B77DE5D08290FA09D64FBDA98DBE7551A97316B425D4B13EB91B54253D63F3"
+      },
+      {
+        "path": "LICENSE",
+        "local": "third-party/blender-skills/LICENSE",
+        "sha256": "D81D0037E3A29A01CCFEFAAE420D5BA73E905CABF3995700E9075C7205C06CC5"
+      }
+    ]
+  },
+  {
+    "name": "blender-rendering",
+    "source": "https://github.com/EL4CTEO/blender-skills/tree/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-rendering",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "local": "third-party/blender-skills/blender-rendering/SKILL.md",
+        "sha256": "37A00B78F02E84FD32125EAEF20FF0D95061307AAD9B0A4D6C5B8C24A9880209"
+      },
+      {
+        "path": "agents/openai.yaml",
+        "local": "third-party/blender-skills/blender-rendering/agents/openai.yaml",
+        "sha256": "81BD7FF34D067A9A106A88D9715535E65078FC896B861EC424EF70C872067A27"
+      },
+      {
+        "path": "scripts/_bpyx.py",
+        "local": "third-party/blender-skills/scripts/_bpyx.py",
+        "sha256": "625F34054E3888603230EE144815790190BD21153AF5F38B5CD9F272C3C620A3"
+      },
+      {
+        "path": "scripts/render_batch.py",
+        "local": "third-party/blender-skills/blender-rendering/scripts/render_batch.py",
+        "sha256": "EDBE076F35BA8CACAEE059DF076136CB5C0FF90E6DF817C997441DAA9754627B"
+      },
+      {
+        "path": "LICENSE",
+        "local": "third-party/blender-skills/LICENSE",
+        "sha256": "D81D0037E3A29A01CCFEFAAE420D5BA73E905CABF3995700E9075C7205C06CC5"
+      }
+    ]
+  },
+  {
+    "name": "blender-geometry-nodes",
+    "source": "https://github.com/EL4CTEO/blender-skills/tree/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-geometry-nodes",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "local": "third-party/blender-skills/blender-geometry-nodes/SKILL.md",
+        "sha256": "0A10128A653CF638DEA56C151D67E9D160F5A8ECF1059A4471927A8922560894"
+      },
+      {
+        "path": "agents/openai.yaml",
+        "local": "third-party/blender-skills/blender-geometry-nodes/agents/openai.yaml",
+        "sha256": "EFDD704CA8C8DA2C92E983E525836A549E494817EB2756BE0C354D3A59D91B90"
+      },
+      {
+        "path": "references/recipes.md",
+        "local": "third-party/blender-skills/blender-geometry-nodes/references/recipes.md",
+        "sha256": "9C2438DB79CA4BCAB6A89B62EF0E65868CCF140B4FFC7A7FB42D3EE0265CF976"
+      },
+      {
+        "path": "scripts/_bpyx.py",
+        "local": "third-party/blender-skills/scripts/_bpyx.py",
+        "sha256": "625F34054E3888603230EE144815790190BD21153AF5F38B5CD9F272C3C620A3"
+      },
+      {
+        "path": "scripts/gn_builder.py",
+        "local": "third-party/blender-skills/blender-geometry-nodes/scripts/gn_builder.py",
+        "sha256": "8E7481DEF1429CD449CE0074DCC73FC6563952D4206F9F4625552F3933BD7B8A"
+      },
+      {
+        "path": "LICENSE",
+        "local": "third-party/blender-skills/LICENSE",
+        "sha256": "D81D0037E3A29A01CCFEFAAE420D5BA73E905CABF3995700E9075C7205C06CC5"
+      }
+    ]
+  },
+  {
+    "name": "blender-scene-setup",
+    "source": "https://github.com/EL4CTEO/blender-skills/tree/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-scene-setup",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "local": "third-party/blender-skills/blender-scene-setup/SKILL.md",
+        "sha256": "2CC05F4CC73E7B8E1244AF69E5470C3ED8EB9DACEAF1A03C81F2DFCA4A47F31A"
+      },
+      {
+        "path": "agents/openai.yaml",
+        "local": "third-party/blender-skills/blender-scene-setup/agents/openai.yaml",
+        "sha256": "34A095EE73F79C735FAF65719A1900AC972DCA3A2656E3B08C65201AD565394B"
+      },
+      {
+        "path": "scripts/_bpyx.py",
+        "local": "third-party/blender-skills/scripts/_bpyx.py",
+        "sha256": "625F34054E3888603230EE144815790190BD21153AF5F38B5CD9F272C3C620A3"
+      },
+      {
+        "path": "scripts/scene_audit.py",
+        "local": "third-party/blender-skills/blender-scene-setup/scripts/scene_audit.py",
+        "sha256": "BEE24348B168342E613FCF995ABC0BF8F21C0E8C6F6839AA5BDCC5235E223BE9"
+      },
+      {
+        "path": "LICENSE",
+        "local": "third-party/blender-skills/LICENSE",
+        "sha256": "D81D0037E3A29A01CCFEFAAE420D5BA73E905CABF3995700E9075C7205C06CC5"
+      }
+    ]
+  },
+  {
+    "name": "blender-clothing",
+    "source": "https://github.com/EL4CTEO/blender-skills/tree/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-clothing",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "local": "third-party/blender-skills/blender-clothing/SKILL.md",
+        "sha256": "2ED3C8F5ACEA8711607A8DAAF42F5608B82459355F252522CB02BDFAD8599D90"
+      },
+      {
+        "path": "agents/openai.yaml",
+        "local": "third-party/blender-skills/blender-clothing/agents/openai.yaml",
+        "sha256": "233833D8074ED4B665144F08AADAAC23FDB320DE0B172C45EEE21613FA4B289F"
+      },
+      {
+        "path": "scripts/_bpyx.py",
+        "local": "third-party/blender-skills/scripts/_bpyx.py",
+        "sha256": "625F34054E3888603230EE144815790190BD21153AF5F38B5CD9F272C3C620A3"
+      },
+      {
+        "path": "scripts/garment.py",
+        "local": "third-party/blender-skills/blender-clothing/scripts/garment.py",
+        "sha256": "ABFF1142AC0DF1A122A17E2C63F2E9A562C0FFBB36F342126C32737ED3C9031C"
+      },
+      {
+        "path": "LICENSE",
+        "local": "third-party/blender-skills/LICENSE",
+        "sha256": "D81D0037E3A29A01CCFEFAAE420D5BA73E905CABF3995700E9075C7205C06CC5"
+      }
+    ]
+  },
+  {
+    "name": "blender-hair-grooming",
+    "source": "https://github.com/EL4CTEO/blender-skills/tree/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-hair-grooming",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "local": "third-party/blender-skills/blender-hair-grooming/SKILL.md",
+        "sha256": "DF135B59BE0AEF57D93BE13C9F1751682D2624073D8673CFF0358FE89DD522C3"
+      },
+      {
+        "path": "agents/openai.yaml",
+        "local": "third-party/blender-skills/blender-hair-grooming/agents/openai.yaml",
+        "sha256": "658C2778F851E9433BFF11EA2B5CDBE2B47931C721CA92C977C684652A61E980"
+      },
+      {
+        "path": "scripts/_bpyx.py",
+        "local": "third-party/blender-skills/scripts/_bpyx.py",
+        "sha256": "625F34054E3888603230EE144815790190BD21153AF5F38B5CD9F272C3C620A3"
+      },
+      {
+        "path": "scripts/groom.py",
+        "local": "third-party/blender-skills/blender-hair-grooming/scripts/groom.py",
+        "sha256": "6E33CEC7B18639C6BC5591974E5951AA88F88359EC46E5CCD4E22B2A5AF55A71"
+      },
+      {
+        "path": "LICENSE",
+        "local": "third-party/blender-skills/LICENSE",
+        "sha256": "D81D0037E3A29A01CCFEFAAE420D5BA73E905CABF3995700E9075C7205C06CC5"
+      }
+    ]
+  },
+  {
+    "name": "blender-simulation",
+    "source": "https://github.com/EL4CTEO/blender-skills/tree/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-simulation",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "local": "third-party/blender-skills/blender-simulation/SKILL.md",
+        "sha256": "9F3D60E79A337F649CF698FB9F93C4367999CD83B5ED438B0DB5C87459BB805A"
+      },
+      {
+        "path": "agents/openai.yaml",
+        "local": "third-party/blender-skills/blender-simulation/agents/openai.yaml",
+        "sha256": "45AAA55ED695135F3D8140F15492EC0AA62B5E456C9D3BDC67AEC9C410A37E20"
+      },
+      {
+        "path": "scripts/_bpyx.py",
+        "local": "third-party/blender-skills/scripts/_bpyx.py",
+        "sha256": "625F34054E3888603230EE144815790190BD21153AF5F38B5CD9F272C3C620A3"
+      },
+      {
+        "path": "scripts/sim_setup.py",
+        "local": "third-party/blender-skills/blender-simulation/scripts/sim_setup.py",
+        "sha256": "400A7B74CAD8D2F37FE291925C0C295D8375A39DCB4ACAA7FFA642E2EF4C8382"
+      },
+      {
+        "path": "LICENSE",
+        "local": "third-party/blender-skills/LICENSE",
+        "sha256": "D81D0037E3A29A01CCFEFAAE420D5BA73E905CABF3995700E9075C7205C06CC5"
+      }
+    ]
+  },
+  {
+    "name": "blender-addon-development",
+    "source": "https://github.com/EL4CTEO/blender-skills/tree/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-addon-development",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "local": "third-party/blender-skills/blender-addon-development/SKILL.md",
+        "sha256": "B18B487A9A30E7F712B81CE5471B2FC6B5979B5D17EEA51FFCC907820CBA1820"
+      },
+      {
+        "path": "agents/openai.yaml",
+        "local": "third-party/blender-skills/blender-addon-development/agents/openai.yaml",
+        "sha256": "87092433B505E9176D817AA30E31DC27827639C4AE3FC443B7F2F2177960BBA4"
+      },
+      {
+        "path": "assets/addon_template/__init__.py",
+        "local": "third-party/blender-skills/blender-addon-development/assets/addon_template/__init__.py",
+        "sha256": "3F140CA3E59877EED81A4DB87AC07596ECE024F21102E70C5C859ABEC8D0F999"
+      },
+      {
+        "path": "assets/addon_template/blender_manifest.toml",
+        "local": "third-party/blender-skills/blender-addon-development/assets/addon_template/blender_manifest.toml",
+        "sha256": "18AD0365A8239ACE1924BF81073111DB4B42CAECC70B968C0AA127776707E155"
+      },
+      {
+        "path": "assets/addon_template/operators.py",
+        "local": "third-party/blender-skills/blender-addon-development/assets/addon_template/operators.py",
+        "sha256": "00D660610846CC90D4C73B410F96423D2963817AE34C452256A73DD0549E6B4E"
+      },
+      {
+        "path": "assets/addon_template/ui.py",
+        "local": "third-party/blender-skills/blender-addon-development/assets/addon_template/ui.py",
+        "sha256": "F2BB7AB8BE75935DFA70E1BDA5972A28ACF8DA8F0A060A00C6F8CCB4127098BF"
+      },
+      {
+        "path": "scripts/_bpyx.py",
+        "local": "third-party/blender-skills/scripts/_bpyx.py",
+        "sha256": "625F34054E3888603230EE144815790190BD21153AF5F38B5CD9F272C3C620A3"
+      },
+      {
+        "path": "scripts/check_addon.py",
+        "local": "third-party/blender-skills/blender-addon-development/scripts/check_addon.py",
+        "sha256": "937F0A3DE21C2E9F12E4E9293020A93167F8136DA9420BE1CB4BEE99D2739F4E"
+      },
+      {
+        "path": "LICENSE",
+        "local": "third-party/blender-skills/LICENSE",
+        "sha256": "D81D0037E3A29A01CCFEFAAE420D5BA73E905CABF3995700E9075C7205C06CC5"
+      },
+      {
+        "path": "assets/addon_template/COPYING",
+        "local": "third-party/blender-skills/blender-addon-development/assets/addon_template/COPYING",
+        "sha256": "3972DC9744F6499F0F9B2DBF76696F2AE7AD8AF9B23DDE66D6AF86C9DFB36986"
+      },
+      {
+        "path": "assets/addon_template/MIT-LICENSE.txt",
+        "local": "third-party/blender-skills/blender-addon-development/assets/addon_template/MIT-LICENSE.txt",
+        "sha256": "D81D0037E3A29A01CCFEFAAE420D5BA73E905CABF3995700E9075C7205C06CC5"
+      }
+    ]
+  },
+  {
+    "name": "blender-compositing",
+    "source": "https://github.com/EL4CTEO/blender-skills/tree/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-compositing",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "local": "third-party/blender-skills/blender-compositing/SKILL.md",
+        "sha256": "030E7DD1D833D16F897349764445E68258EB503A38DA4D58D569464059089888"
+      },
+      {
+        "path": "agents/openai.yaml",
+        "local": "third-party/blender-skills/blender-compositing/agents/openai.yaml",
+        "sha256": "076971738B96751008A653845156486252C98319722F5976138ED255752B2D99"
+      },
+      {
+        "path": "scripts/_bpyx.py",
+        "local": "third-party/blender-skills/scripts/_bpyx.py",
+        "sha256": "625F34054E3888603230EE144815790190BD21153AF5F38B5CD9F272C3C620A3"
+      },
+      {
+        "path": "scripts/composite.py",
+        "local": "third-party/blender-skills/blender-compositing/scripts/composite.py",
+        "sha256": "1389B71E756693686DF356F4B926C939F3B17569F0E356A3A214B8B261C5C00D"
+      },
+      {
+        "path": "LICENSE",
+        "local": "third-party/blender-skills/LICENSE",
+        "sha256": "D81D0037E3A29A01CCFEFAAE420D5BA73E905CABF3995700E9075C7205C06CC5"
+      }
+    ]
   }
 ]
