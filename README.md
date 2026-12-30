@@ -1,10 +1,18 @@
-![Motion Studio X � Windows x64 setup kit for Blender, Unreal Engine and ChatGPT Codex](docs/images/banner.svg)
+![Motion Studio X � Windows x64 setup kit for Blender, Unreal Engine and ChatGPT Codex](docs/images/banner.svg)
 
 A reusable **Windows x64 setup kit** for 3D artists, animators and developers. Use it to prepare a workstation for scene previews, asset optimization, animation and native game development. The desktop editor is still in planning.
 
-[Installation](#installation) · [Standard tools](#standard-tools) · [Native libraries](#native-libraries) · [Codex skills](#codex-skills) · [Optional integrations](#optional-integrations) · [Verification](#verification)
+[Visual Encyclopedia](docs/encyclopedia/README.md) · [Installation](#installation) · [Standard tools](#standard-tools) · [Native libraries](#native-libraries) · [Codex skills](#codex-skills) · [Optional integrations](#optional-integrations) · [Verification](#verification)
 
 The original setup kit is licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for scope and credits. Third-party downloads, model weights, skills, services and engine components retain their own terms.
+
+## Visual Encyclopedia
+
+[Browse all 15 chapters](docs/encyclopedia/README.md) · [Find a skill or command](docs/encyclopedia/15-skills-plugins-and-command-dictionary.md) · [Download the searchable offline guide](https://raw.githubusercontent.com/alirexzam/Motion-Studio-X/main/docs/encyclopedia/Motion-Studio-X.html)
+
+[![A radio in steampunk, dieselpunk and cyberpunk styles](docs/encyclopedia/plates/21.jpg)](docs/encyclopedia/02-art-styles-and-aesthetics.md)
+
+Start with [art styles](docs/encyclopedia/02-art-styles-and-aesthetics.md) to compare the three radios above, or follow a workflow from [motion capture](docs/encyclopedia/09-motion-capture-and-tracking.md) through [rigging](docs/encyclopedia/08-rigging-and-animation.md) and [export](docs/encyclopedia/14-game-optimization-and-exporting.md). Each entry includes an example request.
 
 ## What you can do with the kit
 
