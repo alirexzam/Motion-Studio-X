@@ -15,8 +15,9 @@ expected = {}
 for skill in skills:
     for item in skill["files"]:
         path = Path(item["path"])
+        # track_camera requires a live Clip Editor and is excluded by the upstream catalog.
         if (item.get("local") and path.parent == Path("scripts") and path.suffix == ".py"
-                and path.stem not in ("_bpyx", "run_in_blender")):
+                and path.stem not in ("_bpyx", "run_in_blender", "track_camera")):
             expected[path.stem] = root / skill["name"] / path
 for name, path in expected.items():
     if catalog.get(name) != path:

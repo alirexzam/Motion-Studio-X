@@ -19,7 +19,7 @@ Choose one command from the checkout directory.
 
 | Goal | Command | What it does |
 |---|---|---|
-| Set up a creative workstation | `./Setup.ps1` | Installs the six standard tools and 32 Codex skills. |
+| Set up a creative workstation | `./Setup.ps1` | Installs the six standard tools and 38 Codex skills. |
 | Restore just the skills | `./Setup.ps1 -SkillsOnly` | Restores missing skills for your Codex user across projects. |
 | Use the tools without Codex | `./Setup.ps1 -SkipSkills` | Installs the six standard tools only. |
 | Install markers and camera calibration | `./Setup.ps1 -Markers` | Installs native AprilTag 3, OpenCV ArUco and [camera tools](markers/README.md) in an isolated folder. |
@@ -91,7 +91,7 @@ Skills give Codex task-specific instructions. Install [Blender](https://www.blen
 
 ### Blender production skills
 
-The installer bundles 22 skills from [EL4CTEO/blender-skills 2.1.3](https://github.com/EL4CTEO/blender-skills/tree/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e) under the [MIT license](third-party/blender-skills/LICENSE). See [NOTICE](NOTICE) for attribution and changes. Each installed folder receives the license and its own copy of the shared Python helper. Use the installer to assemble these folders. The upstream guides also mention optional skills outside this selection.
+The installer bundles all 28 skills from [EL4CTEO/blender-skills 2.1.3](https://github.com/EL4CTEO/blender-skills/tree/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e) under the [MIT license](third-party/blender-skills/LICENSE). See [NOTICE](NOTICE) for attribution and changes. Each installed folder receives the license and its own copy of the shared Python helper. Use the installer to assemble these folders.
 
 | Skill | Typical work |
 |---|---|
@@ -117,10 +117,16 @@ The installer bundles 22 skills from [EL4CTEO/blender-skills 2.1.3](https://gith
 | blender-simulation | Configure physics simulations and caches. |
 | blender-addon-development | Validate, package and test registration of Blender extensions. |
 | blender-compositing | Build compositing graphs and configure render passes. |
+| blender-environment-kits | Generate terrain, scatter objects and check modular pieces against a grid. |
+| blender-sculpting | Work with sculpt masks, remeshing, multiresolution detail and face sets. |
+| blender-video-editing | Assemble sequences with titles and sound, or solve camera motion in the Clip Editor. |
+| blender-weather-fx | Set up sky lighting, fog, precipitation, lightning and wet surfaces. |
+| blender-gaussian-splats | Inspect PLY and SPZ scans. Native splat editing requires Blender 5.3. |
+| blender-stylized-npr | Create toon shading, rim lighting and outlines. |
 
 The add-on [template manifest](third-party/blender-skills/blender-addon-development/assets/addon_template/blender_manifest.toml) declares GPL-3.0-or-later. The template includes [GPL version 3](third-party/blender-skills/blender-addon-development/assets/addon_template/COPYING) and the [upstream MIT notice](third-party/blender-skills/blender-addon-development/assets/addon_template/MIT-LICENSE.txt). Keep these files with copies of the template and replace placeholder metadata before distribution. Installing the skill does not enable an add-on in Blender.
 
-This selection excludes environment kits, sculpting, video editing, weather effects, Gaussian splats and stylized rendering.
+Camera tracking uses a separate interactive script, `track_camera.py`, which requires a live Blender window. The installer verifies its checksum. It cannot run in the background tool catalog.
 
 The original `blender-animation` handles general keyframes, easing and drivers. The upstream animation package is installed as `blender-motion-retargeting` for motion transfer and clip delivery. Existing skill directories are preserved. Run the following in PowerShell, substituting your Blender path.
 
@@ -129,7 +135,7 @@ The original `blender-animation` handles general keyframes, easing and drivers. 
 ./Setup.ps1 -SkillsOnly -VerifyOnly -Blender 'D:/Blender/blender.exe'
 ~~~
 
-The second command checks the pinned files, discovers all 34 tools and runs an environment report in background Blender. Passing `-Blender` to `-VerifyAll` enables the same runtime check. Without it, skill verification checks files only. Start a new Codex session to load the additions. To use the upstream Python command examples, run them from your Codex home folder with `BLENDER_EXE` set to your Blender executable.
+The second command checks the pinned files, discovers all 45 background tools and runs an environment report in background Blender. Passing `-Blender` to `-VerifyAll` enables the same runtime check. Without it, skill verification checks files only. Start a new Codex session to load the additions. To use the upstream Python command examples, run them from your Codex home folder with `BLENDER_EXE` set to your Blender executable.
 
 ## Optional integrations
 
@@ -166,7 +172,7 @@ Run from the repository folder. Repeat any custom `-Root`, `-SkillsRoot` and `-U
 ./Setup.ps1 -Native -VerifyOnly
 ~~~
 
-`-VerifyAll` checks all 32 skills, the locked Three.js import, five ZIP checksums and a representative extracted file per ZIP. It also checks native SDK files and runs the compiled smoke test, exercises synthetic marker calibration, runs both MediaPipe models, verifies MPFB in background Blender, reads Unreal plugin descriptors and checks UniRig weights, imports and CUDA availability when those groups are present. Supply `-Engine` for desktop checks and `-Blender` if Blender is outside PATH. Python groups need uv for dependency checks.
+`-VerifyAll` checks all 38 skills, the locked Three.js import, five ZIP checksums and a representative extracted file per ZIP. It also checks native SDK files and runs the compiled smoke test, exercises synthetic marker calibration, runs both MediaPipe models, verifies MPFB in background Blender, reads Unreal plugin descriptors and checks UniRig weights, imports and CUDA availability when those groups are present. Supply `-Engine` for desktop checks and `-Blender` if Blender is outside PATH. Python groups need uv for dependency checks.
 
 Each group reports PASS, FAIL, SKIP or WARN. A failure returns a nonzero exit code after the other groups run. Missing optional groups are skipped unless requested. The pinned UniRig bpy wheel can report a platform tag mismatch. This is a warning only when the import and CUDA checks pass and uv reports that single issue. Verification runs installed code without installing, rebuilding, opening the camera or testing online accounts. Only verify trusted folders. Use selective checks for standalone installations.
 
@@ -183,7 +189,7 @@ Each group reports PASS, FAIL, SKIP or WARN. A failure returns a nonzero exit co
 | Files | Purpose |
 |---|---|
 | [Setup.ps1](Setup.ps1) and [Restore-Skills.ps1](Restore-Skills.ps1) | Main installation command and the helper that stages and verifies each skill before copying it into place. |
-| [downloads.json](downloads.json) and [skills.lock.json](skills.lock.json) | Archive URLs, pinned skill revisions and SHA-256 checksums for the five downloads and 160 installed skill files. |
+| [downloads.json](downloads.json) and [skills.lock.json](skills.lock.json) | Archive URLs, pinned skill revisions and SHA-256 checksums for the five downloads and 203 installed skill files. |
 | [package.json](package.json) and [package-lock.json](package-lock.json) | Declared Three.js dependency and exact npm resolution used by the installer. |
 | [smoke/CMakeLists.txt](smoke/CMakeLists.txt) and [smoke/main.cpp](smoke/main.cpp) | Build and run a small program that exercises all five native libraries together. |
 | [.gitignore](.gitignore) | Excludes the default tools directory, npm dependencies, environment files and logs from Git. |
