@@ -1,10 +1,19 @@
-# Motion Studio X
+![Motion Studio X � Windows x64 setup kit for Blender, Unreal Engine and ChatGPT Codex](docs/images/banner.svg)
 
 A reusable **Windows x64 setup kit** for 3D artists, animators and developers. Use it to prepare a workstation for scene previews, asset optimization, animation and native game development. The desktop editor is still in planning.
 
 [Installation](#installation) · [Standard tools](#standard-tools) · [Native libraries](#native-libraries) · [Codex skills](#codex-skills) · [Optional integrations](#optional-integrations) · [Verification](#verification)
 
 The original setup kit is licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for scope and credits. Third-party downloads, model weights, skills, services and engine components retain their own terms.
+
+## What you can do with the kit
+
+| [Track motion](characters/README.md) | [Rig and animate characters](#blender-production-skills) | [Optimize 3D assets](#standard-tools) |
+|:---|:---|:---|
+| ![Camera observing a hand with marked finger joints](docs/images/tracking.jpg) | ![Dancer with a visible armature and wrist controls](docs/images/rigging.jpg) | ![Headphones shown as a shaded model and polygon mesh](docs/images/optimization.jpg) |
+| Estimate body and hand landmarks with MediaPipe. [Calibrate a camera](markers/README.md) and track printed AprilTag or ArUco markers. | Generate a skeleton and skin weights with [UniRig](characters/README.md). Use Blender skills to check joint movement, transfer animation and inspect loops. | Inspect mesh density, create levels of detail and optimize glTF files with gltfpack. Reimport a copy in Blender to check the exported result. |
+
+*Concept illustrations show the workflows. [Artwork and icon credits](docs/images/README.md).*
 
 ## Installation
 
