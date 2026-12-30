@@ -1,9 +1,14 @@
 #requires -Version 7
 param([string]$Root="$PSScriptRoot/.tools", [switch]$Native, [switch]$VerifyOnly,
-      [switch]$Characters, [switch]$HandModel, [switch]$UniRig, [string]$Blender, [string]$Engine, [string]$Uv="uv",
+      [switch]$Markers, [switch]$Characters, [switch]$HandModel, [switch]$UniRig, [string]$Blender, [string]$Engine, [string]$Uv="uv",
       [switch]$SkillsOnly, [switch]$SkipSkills,
       [string]$SkillsRoot="$(if ($env:CODEX_HOME) { $env:CODEX_HOME } else { "$HOME/.codex" })/skills")
 $ErrorActionPreference = 'Stop'
+if ($Markers) {
+    if ($SkillsOnly -or $Native -or $SkipSkills) { throw 'Run -Markers separately from standard setup.' }
+    & "$PSScriptRoot/markers/Restore.ps1" -Root $Root -Uv $Uv -VerifyOnly:$VerifyOnly
+    if (!($Characters -or $HandModel -or $UniRig)) { return }
+}
 if ($Characters -or $HandModel -or $UniRig) {
     if ($SkillsOnly -or $Native -or $SkipSkills) { throw 'Run character setup separately from standard setup.' }
     & "$PSScriptRoot/characters/Restore.ps1" -Root $Root -Characters:$Characters -HandModel:$HandModel -UniRig:$UniRig -Blender $Blender -Engine $Engine -Uv $Uv -VerifyOnly:$VerifyOnly

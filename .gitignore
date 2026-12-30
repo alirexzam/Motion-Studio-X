@@ -2,3 +2,7 @@ node_modules/
 .tools/
 .env*
 *.log
+
+# Local camera profiles and corner observations
+*.npz
+views.npy

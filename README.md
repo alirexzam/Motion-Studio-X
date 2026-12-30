@@ -20,6 +20,7 @@ Choose one command from the checkout directory.
 | Set up a creative workstation | `./Setup.ps1` | Installs the six standard tools and ten Codex skills. |
 | Restore just the skills | `./Setup.ps1 -SkillsOnly` | Downloads missing skills for your Codex user across projects. |
 | Use the tools without Codex | `./Setup.ps1 -SkipSkills` | Installs the six standard tools only. |
+| Install markers and camera calibration | `./Setup.ps1 -Markers` | Installs native AprilTag 3, OpenCV ArUco and [camera tools](markers/README.md) in an isolated folder. |
 | Build the C++ libraries too | `./Setup.ps1 -Native` | Runs standard setup, builds four libraries and runs the combined native test. Requires the [native prerequisites](#native-libraries). |
 
 **Where files go.** Three.js lives in this checkout's `node_modules`. The five downloaded archives, their extracted files and any native builds go into `.tools` by default. Skills go into `$CODEX_HOME/skills` or `~/.codex/skills`. Start a new Codex session after installation.
@@ -32,6 +33,10 @@ To share a dedicated SDK folder across projects or keep skills local to one proj
 ~~~
 
 Reruns refresh extracted files and reinstall this checkout's npm dependencies. Keep your work outside these folders. Existing skill edits are preserved. You can combine `-Native` with `-SkipSkills`. Use `-SkillsOnly` separately.
+
+## Marker tracking and camera calibration
+
+Use [marker setup](markers/README.md) for a Windows x64 AprilTag SDK, ArUco marker sheets and camera calibration. Run `./Setup.ps1 -Markers -VerifyOnly` to check the installation without opening a camera. See [licenses and attribution](markers/Notices.md). Use `-Markers -Characters` together if you also want the character tools.
 
 ## Character tools
 
