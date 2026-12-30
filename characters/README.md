@@ -47,6 +47,16 @@ Use an NVIDIA GPU with a CUDA 12.4 compatible driver. Tested on an RTX 3080 with
 
 The model and extension downloads are SHA-256 checked. Python versions are pinned separately in landmarks.txt and rig.txt. The Windows bpy wheel can report inconsistent Python version metadata, so setup checks imports directly. If a pinned hash fails, investigate before replacing a cached file. Use a fresh root for an interrupted Git checkout.
 
+## UniRig on a memory-constrained GPU
+
+If skeleton inference slows down while GPU memory is full, try a separate single-beam configuration. Keep the original files intact so the Windows patch remains verifiable. Work inside `<Root>/characters/win-test`.
+
+1. Copy `configs/system/ar_inference_articulationxl.yaml` to `configs/system/qa_low.yaml`. Set `num_beams: 1` in the copy.
+2. Copy `configs/task/quick_inference_skeleton_articulationxl_ar_256.yaml` to `configs/task/qa_low.yaml`. Set `system: qa_low` in the copy.
+3. Use `--task=configs/task/qa_low.yaml` for skeleton prediction. Keep the normal skinning task.
+
+Single-beam sampling explores fewer candidates and can produce a simpler skeleton. On one RTX 3080 test it yielded 17 bones and all 13,380 vertices had weights. The FBX passed a deformation check in Blender. Inspect the joints and finger coverage before using the result. The four-beam run was stopped after five minutes under memory pressure. These observations apply to one test mesh. The installer keeps the four-beam default.
+
 ## Release boundary
 
 This repository provides setup scripts. It grants no blanket rights to redistribute tools, models, sample assets, cloud outputs or recordings. Check licenses and notices at release time, including [GPL obligations](https://www.gnu.org/licenses/gpl-faq.html), and obtain performer consent. The Windows patch includes excerpts covered by [UniRig](UniRig-LICENSE.txt) and [Pointcept](Pointcept-LICENSE.txt) notices. No model weights, Epic binaries or personal data belong in Git.
