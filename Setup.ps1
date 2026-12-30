@@ -23,7 +23,7 @@ if ($Characters -or $HandModel -or $UniRig) {
 }
 if ($SkillsOnly -and ($Native -or $SkipSkills)) { throw 'Use -SkillsOnly by itself or with -VerifyOnly.' }
 if (!$SkipSkills) {
-    & "$PSScriptRoot/Restore-Skills.ps1" -Destination $SkillsRoot -VerifyOnly:$VerifyOnly
+    & "$PSScriptRoot/Restore-Skills.ps1" -Destination $SkillsRoot -Blender $Blender -VerifyOnly:$VerifyOnly
 }
 if ($SkillsOnly) { return }
 if (!$VerifyOnly) {

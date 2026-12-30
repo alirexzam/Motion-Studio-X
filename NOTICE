@@ -10,3 +10,13 @@ UniRig and Pointcept excerpts in characters/windows.patch retain their
 MIT notices in characters/UniRig-LICENSE.txt and characters/Pointcept-LICENSE.txt.
 See characters/MediaPipe.md and markers/Notices.md for additional credits
 and the locations of the license files copied during installation.
+
+EL4CTEO Blender skills, version 2.1.3
+Copyright (c) 2026 EL4CTEO
+https://github.com/EL4CTEO/blender-skills/tree/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e
+
+The twelve selected skill packages, including the shared Python helper,
+are distributed under the MIT license in third-party/blender-skills/LICENSE.
+Each installation includes that license. Motion Studio X renamed the
+animation package to blender-motion-retargeting, adjusted its description,
+display name and references, and stores identical helper files once.

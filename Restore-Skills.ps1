@@ -1,5 +1,5 @@
 #requires -Version 7
-param([Parameter(Mandatory)][string]$Destination, [switch]$VerifyOnly)
+param([Parameter(Mandatory)][string]$Destination, [switch]$VerifyOnly, [string]$Blender)
 $ErrorActionPreference = 'Stop'
 $Destination = [IO.Path]::GetFullPath($Destination, $PWD.Path)
 $skills = Get-Content "$PSScriptRoot/skills.lock.json" -Raw | ConvertFrom-Json
@@ -28,7 +28,11 @@ foreach ($skill in $skills) {
         foreach ($file in $skill.files) {
             $path = Join-Path $stage $file.path
             [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path)) | Out-Null
-            Invoke-WebRequest "$($skill.source)/$($file.path)" -OutFile $path -MaximumRetryCount 2 -RetryIntervalSec 2
+            if ($file.local) {
+                Copy-Item -LiteralPath (Join-Path $PSScriptRoot $file.local) -Destination $path
+            } else {
+                Invoke-WebRequest "$($skill.source)/$($file.path)" -OutFile $path -MaximumRetryCount 2 -RetryIntervalSec 2
+            }
         }
         if (!(Test-SkillFiles $stage $skill)) { throw "Checksum mismatch for $($skill.name)" }
         [IO.Directory]::Move($stage, $target)
@@ -39,3 +43,7 @@ foreach ($skill in $skills) {
 }
 if ($conflicts) { throw "Missing or modified skills. Existing folders preserved. Check $($conflicts -join ', ')" }
 Write-Host "Verified all $($skills.Count) Codex skills."
+if ($VerifyOnly -and $Blender) {
+    & $Blender -b --factory-startup --python-exit-code 1 -P "$PSScriptRoot/Check-BlenderSkills.py" -- $Destination
+    if ($LASTEXITCODE) { throw 'Blender skill runtime check failed' }
+}

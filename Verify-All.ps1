@@ -32,7 +32,7 @@ $cpp = $Native -or (Test-Installed @('verify-build','JoltPhysics-v5.7.0','meshop
 $rig = $UniRig -or (Test-Installed @('characters/rig','characters/UniRig','characters/win-test','characters/skin-inference.ckpt'))
 $restore = "$PSScriptRoot/characters/Restore.ps1"
 Invoke-Check 'Skills' $true {
-    & "$PSScriptRoot/Restore-Skills.ps1" -Destination $SkillsRoot -VerifyOnly
+    & "$PSScriptRoot/Restore-Skills.ps1" -Destination $SkillsRoot -Blender $Blender -VerifyOnly
 }
 Invoke-Check 'Three.js and archives' $true {
     & "$PSScriptRoot/Setup.ps1" -Root $Root -SkipSkills -VerifyOnly
