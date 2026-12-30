@@ -1,6 +1,13 @@
 #requires -Version 7
-param([string]$Root="$PSScriptRoot/.tools", [switch]$Native, [switch]$VerifyOnly)
+param([string]$Root="$PSScriptRoot/.tools", [switch]$Native, [switch]$VerifyOnly,
+      [switch]$SkillsOnly, [switch]$SkipSkills,
+      [string]$SkillsRoot="$(if ($env:CODEX_HOME) { $env:CODEX_HOME } else { "$HOME/.codex" })/skills")
 $ErrorActionPreference = 'Stop'
+if ($SkillsOnly -and ($Native -or $SkipSkills)) { throw 'Use -SkillsOnly by itself or with -VerifyOnly.' }
+if (!$SkipSkills) {
+    & "$PSScriptRoot/Restore-Skills.ps1" -Destination $SkillsRoot -VerifyOnly:$VerifyOnly
+}
+if ($SkillsOnly) { return }
 $Root = [IO.Path]::GetFullPath($Root, $PWD.Path)
 if (!$VerifyOnly) {
     New-Item -ItemType Directory -Force $Root | Out-Null

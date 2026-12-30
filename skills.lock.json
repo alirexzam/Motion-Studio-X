@@ -1,0 +1,134 @@
+[
+  {
+    "name": "threejs-animation",
+    "source": "https://raw.githubusercontent.com/cloudai-x/threejs-skills/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6/skills/threejs-animation",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "sha256": "3C7CB8FBA47249C7DF8D66A2DD47EC5248CC226C7BC09D76339AFDF20033C906"
+      }
+    ]
+  },
+  {
+    "name": "threejs-fundamentals",
+    "source": "https://raw.githubusercontent.com/cloudai-x/threejs-skills/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6/skills/threejs-fundamentals",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "sha256": "ACFDCAE455A7706F09CD7D80D7EAE2659293A07DA55ED6DF12381A6C78EFC9F5"
+      }
+    ]
+  },
+  {
+    "name": "threejs-shaders",
+    "source": "https://raw.githubusercontent.com/cloudai-x/threejs-skills/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6/skills/threejs-shaders",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "sha256": "A21BFFBBCF3C731916157FF4A65C6E8975B3AC7D55943E04FA992BA1AE832593"
+      }
+    ]
+  },
+  {
+    "name": "threejs-materials",
+    "source": "https://raw.githubusercontent.com/cloudai-x/threejs-skills/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6/skills/threejs-materials",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "sha256": "7AD5968B61C694D45DF10DD0F2BD6F252F86D9ACF723CD7927DAC8425FEAAF66"
+      }
+    ]
+  },
+  {
+    "name": "blender-animation",
+    "source": "https://raw.githubusercontent.com/roble3/cc-blender-skill/a2634b588e80265e796aa53f8ab178d75105c2af/plugin/skills/blender-animation",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "sha256": "875301E83C751D0B71E7B7A5689D9F9C7854569BC2370A4265E35783F28F132D"
+      },
+      {
+        "path": "evals/evals.json",
+        "sha256": "0FEE82ACE8565C84815F1E30886D86DC3BEEFD941D1B601D889E2273FDB06D6D"
+      },
+      {
+        "path": "references/overview.md",
+        "sha256": "BE8EE1ED97F4CA332770A16BA1208051A9F07C4E160AF536C895FB6901F38F6A"
+      }
+    ]
+  },
+  {
+    "name": "blender-materials",
+    "source": "https://raw.githubusercontent.com/roble3/cc-blender-skill/a2634b588e80265e796aa53f8ab178d75105c2af/plugin/skills/blender-materials",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "sha256": "25839F9707B2239E9D45A9E3C8B2D38FDDD88515EA81464306062E5524BED1B5"
+      },
+      {
+        "path": "evals/evals.json",
+        "sha256": "6B3DE9334707FF07A2959E5340CC7608B03D14F4CFB547416876C110700163F0"
+      },
+      {
+        "path": "references/overview.md",
+        "sha256": "ED71E8B6D6D19603B42CACD5F7DB60E5F18480BD2CD38B1D030AB8CB9724C361"
+      }
+    ]
+  },
+  {
+    "name": "blender-modeling",
+    "source": "https://raw.githubusercontent.com/roble3/cc-blender-skill/a2634b588e80265e796aa53f8ab178d75105c2af/plugin/skills/blender-modeling",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "sha256": "5FF43DF5F31EF9189B23A9DDB074E58ECEF49EF3723D150113E6EB0D66F95000"
+      },
+      {
+        "path": "evals/evals.json",
+        "sha256": "78E483E5198E31D9CBBF46E7D8DC1D66147E71FE36CBBF748CE59BAE34B1FAF2"
+      },
+      {
+        "path": "references/overview.md",
+        "sha256": "1026110415E27F325CC653DFDC71EE4D8F84BA0563E95478621CAABB3084EC60"
+      }
+    ]
+  },
+  {
+    "name": "ffmpeg",
+    "source": "https://raw.githubusercontent.com/digitalsamba/agent-video-toolkit/1994e814cfc50ca3c69bcce6d0a599d8b3272db7/.claude/skills/ffmpeg",
+    "files": [
+      {
+        "path": "reference.md",
+        "sha256": "2DEA49F4AA09CEC01504399225BCDB0F6EDB5F1099E3F10E27228A8BA32D3AC0"
+      },
+      {
+        "path": "SKILL.md",
+        "sha256": "B560724A58095238E32D1A2872A36ADE58800F88E6D9C606B5B99184EC2BF8DC"
+      }
+    ]
+  },
+  {
+    "name": "blender-motion-state-inspection",
+    "source": "https://raw.githubusercontent.com/affaan-m/ecc/b5aa19e15c8fd370319ea22f8d1104d42aa0af34/skills/blender-motion-state-inspection",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "sha256": "85F6AD9B0A54DE1E4F6FF93AE0D681DA25FFCDFE1FC67B9E3261FE1B6DA11EE5"
+      }
+    ]
+  },
+  {
+    "name": "cmake",
+    "source": "https://raw.githubusercontent.com/mohitmishra786/low-level-dev-skills/92ded2dd7e5bd291ad798571dfca5b226b229a2c/skills/build-systems/cmake",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "sha256": "3DC7AD6D429BAF208AE6615036B53957E4ED4490F310EE09060E6B197361AA5D"
+      },
+      {
+        "path": "references/templates.md",
+        "sha256": "893658EECDAFAB922199C493687263AA4064950ECBD7852F70367BB5067F54FD"
+      }
+    ]
+  }
+]
