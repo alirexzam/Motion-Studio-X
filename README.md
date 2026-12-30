@@ -1,57 +1,119 @@
 # Motion Studio X
 
-Reusable Windows x64 tool setup for independent creative projects. The desktop application is still in planning.
+A reusable **Windows x64 setup kit** for 3D artists, animators and developers. Use it to prepare a workstation for scene previews, asset optimization, animation and native game development. The desktop editor is still in planning.
 
-## Restore the tools
+[Installation](#installation) · [Standard tools](#standard-tools) · [Native libraries](#native-libraries) · [Codex skills](#codex-skills) · [Optional integrations](#optional-integrations) · [Verification](#verification)
 
-Install Git, Node.js with npm and PowerShell 7. Clone once and share the tools folder across projects.
+## Installation
+
+Use **PowerShell 7**. Clone with Git or extract the repository ZIP. The first install needs internet access. Standard and native installs also require Node.js with npm. Skills alone need neither Node.js nor a C++ compiler.
 
 ~~~powershell
 git clone https://github.com/alirexzam/Motion-Studio-X.git
 cd Motion-Studio-X
-./Setup.ps1
 ~~~
 
-This restores Three.js 0.188.0 in this checkout and extracts Wicked Engine, Material Maker, FastNoise2, gltfpack and the Terrain3D Godot add-on into .tools. Release URLs and SHA-256 checksums live in downloads.json. Terrain3D requires a compatible Godot project.
+Choose one command from the checkout directory.
 
-For Jolt Physics, Recast Navigation, ozz-animation and meshoptimizer, install CMake and Visual Studio 2022 with Desktop development with C++ and Windows SDK. Run the following instead for the full toolchain.
+| Goal | Command | What it does |
+|---|---|---|
+| Set up a creative workstation | `./Setup.ps1` | Installs the six standard tools and ten Codex skills. |
+| Restore just the skills | `./Setup.ps1 -SkillsOnly` | Downloads missing skills for your Codex user across projects. |
+| Use the tools without Codex | `./Setup.ps1 -SkipSkills` | Installs the six standard tools only. |
+| Build the C++ libraries too | `./Setup.ps1 -Native` | Runs standard setup, builds four libraries and runs the combined native test. Requires the [native prerequisites](#native-libraries). |
 
-~~~powershell
-./Setup.ps1 -Native -Root E:/SDKs/MotionStudioX
-~~~
+**Where files go.** Three.js lives in this checkout's `node_modules`. The five downloaded archives, their extracted files and any native builds go into `.tools` by default. Skills go into `$CODEX_HOME/skills` or `~/.codex/skills`. Start a new Codex session after installation.
 
-The native build targets Windows x64 Release with the dynamic MSVC runtime (/MD). It compiles and runs a single test program against Jolt, Recast, ozz-animation, meshoptimizer and FastNoise2. Expect five OK lines. The test requires the installed FastNoise DLL, which the installer adds to PATH only for the test.
-
-Use a dedicated folder. Reruns refresh extracted files and reinstall this checkout's npm dependencies. To check cached archives and skills without installing, use the same root with -VerifyOnly. Point each project's build configuration to the relevant SDK prefix. For separate copies, choose a different root per project.
-
-## Restore the ten Codex skills
-
-From this checkout in PowerShell 7, run the following for all projects on this machine. Only missing skills require internet access. This mode skips npm, SDK downloads and native builds.
+To share a dedicated SDK folder across projects or keep skills local to one project, replace these example paths with your own.
 
 ~~~powershell
-./Setup.ps1 -SkillsOnly
-./Setup.ps1 -SkillsOnly -VerifyOnly
-~~~
-
-Both the default installer and -Native include this step. Use -SkipSkills for tools alone. By default skills go into the skills directory under CODEX_HOME, falling back to ~/.codex/skills. For a project-specific copy, run the following with your project path.
-
-~~~powershell
+./Setup.ps1 -Native -Root 'D:/SDKs/MotionStudioX'
 ./Setup.ps1 -SkillsOnly -SkillsRoot 'D:/Projects/MyProject/.agents/skills'
 ~~~
 
-[skills.lock.json](skills.lock.json) pins GitHub revisions and SHA-256 checksums for all 18 files across ten skills.
+Reruns refresh extracted files and reinstall this checkout's npm dependencies. Keep your work outside these folders. Existing skill edits are preserved. You can combine `-Native` with `-SkipSkills`. Use `-SkillsOnly` separately.
 
-- Three.js Animation, Fundamentals, Shaders and Materials
-- Blender Animation, Materials, Modeling and Motion State Inspection
-- FFmpeg and CMake
+## Standard tools
 
-The installer leaves matching copies alone. If a folder is incomplete or modified, it reports the path and preserves your files. Back up that folder outside the skills directory before rerunning to restore a clean copy. Verification never downloads or changes files. Start a new Codex session after restoring skills. The skills provide instructions. Install the Blender, FFmpeg and CMake executables separately as needed.
+| Tool | Installed version | When to use it |
+|---|---|---|
+| [Three.js](https://threejs.org/) | 0.188.0 | Build an interactive 3D preview with cameras, lighting and animated models. Import the `three` npm package in JavaScript. |
+| [Wicked Engine](https://github.com/turanszkij/WickedEngine) | 0.72.156 | Open `WickedEngine/Editor_Windows.exe` under the tools folder to inspect a real-time scene and experiment with lighting. |
+| [Material Maker](https://github.com/RodZill4/material-maker) | 1.8 | Open `material_maker.exe` under `material-maker` to build procedural textures such as worn metal or stone with a node graph. |
+| [FastNoise2](https://github.com/Auburn/FastNoise2) | 1.1.1 | Generate procedural terrain heights or surface variation from C++. The Windows package includes headers, libraries and a runtime DLL. |
+| [gltfpack](https://github.com/zeux/meshoptimizer/tree/master/gltf) | 1.3 | Optimize an existing glTF or GLB for delivery using `meshoptimizer/gltfpack.exe`. Write to a new file and check the result in your target viewer. |
+| [Terrain3D](https://github.com/TokisanGames/Terrain3D) | 1.1.0-stable | Sculpt and paint landscapes in Godot. Copy `Terrain3D/addons/terrain_3d` into a compatible Godot project's `addons` folder and enable the plugin there. |
 
-## Account and host setup
+For example, optimize a copy of a model using the default installation path.
 
-- Enable Niagara in Unreal Engine. Custom voxels are planned.
-- Connect Suno in Codex. Check that ImageGen is available in your account.
-- Add the [Remotion plugin](https://github.com/remotion-dev/codex-plugin) to Codex.
-- Ask Codex to install speech and transcribe from openai/skills. Install the Python openai package and configure OPENAI_API_KEY locally for live requests.
+~~~powershell
+./.tools/meshoptimizer/gltfpack.exe -i ./character.glb -o ./character-preview.glb
+~~~
 
-These integrations require separate setup. Keep credentials, generated media and project files outside this repository. Each dependency retains its own license.
+## Native libraries
+
+Install **CMake** and **Visual Studio 2022** with the Desktop development with C++ workload and Windows SDK before using `-Native`. The installer builds x64 Release libraries using the dynamic MSVC runtime (`/MD`). Point your project's build configuration to the relevant versioned directory under the tools folder.
+
+| Library | Version | Typical use |
+|---|---|---|
+| [Jolt Physics](https://github.com/jrouwe/JoltPhysics) | 5.7.0 | Simulate rigid bodies, collisions and constraints, such as a stack of falling props. |
+| [Recast Navigation](https://github.com/recastnavigation/recastnavigation) | 1.6.0 | Build a navigation mesh from level geometry and find paths around obstacles with Detour. |
+| [ozz-animation](https://github.com/guillaumeblanc/ozz-animation) | 0.17.0 | Sample and blend skeletal clips, such as transitions from idle to walking. |
+| [meshoptimizer](https://github.com/zeux/meshoptimizer) | 1.3 | Integrate mesh simplification, vertex reordering and geometry compression into a C++ asset pipeline. The standard install provides the standalone gltfpack command. |
+
+## Codex skills
+
+Skills give Codex task-specific instructions. Install [Blender](https://www.blender.org/), [FFmpeg](https://ffmpeg.org/) or [CMake](https://cmake.org/) separately to run those programs. The links below open the exact instructions pinned by this installer.
+
+| Skill | What it helps with | Example request |
+|---|---|---|
+| [threejs-fundamentals](https://github.com/cloudai-x/threejs-skills/blob/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6/skills/threejs-fundamentals/SKILL.md) | Scenes, transforms, cameras and rendering | Frame my whole model and keep it centered when I resize the viewport. |
+| [threejs-animation](https://github.com/cloudai-x/threejs-skills/blob/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6/skills/threejs-animation/SKILL.md) | Animation clips, mixers and blending | Crossfade from idle to walk without a sudden pose change. |
+| [threejs-materials](https://github.com/cloudai-x/threejs-skills/blob/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6/skills/threejs-materials/SKILL.md) | Surface properties and lighting response | Make brushed metal and painted plastic look distinct under one light. |
+| [threejs-shaders](https://github.com/cloudai-x/threejs-skills/blob/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6/skills/threejs-shaders/SKILL.md) | Custom GPU effects | Make a selection outline pulse over time. |
+| [blender-modeling](https://github.com/roble3/cc-blender-skill/blob/a2634b588e80265e796aa53f8ab178d75105c2af/plugin/skills/blender-modeling/SKILL.md) | Mesh editing, modifiers and topology | Bevel the edges of a prop without applying the modifiers. |
+| [blender-materials](https://github.com/roble3/cc-blender-skill/blob/a2634b588e80265e796aa53f8ab178d75105c2af/plugin/skills/blender-materials/SKILL.md) | Blender shader nodes and procedural surfaces | Build a reusable fabric material with adjustable color and weave. |
+| [blender-animation](https://github.com/roble3/cc-blender-skill/blob/a2634b588e80265e796aa53f8ab178d75105c2af/plugin/skills/blender-animation/SKILL.md) | Keyframes, timing curves, drivers and animation layers | Ease a camera into a close-up and hold the final frame. |
+| [blender-motion-state-inspection](https://github.com/affaan-m/ecc/blob/b5aa19e15c8fd370319ea22f8d1104d42aa0af34/skills/blender-motion-state-inspection/SKILL.md) | Rig and motion diagnosis | Find the frames where a planted foot slides after retargeting. |
+| [ffmpeg](https://github.com/digitalsamba/agent-video-toolkit/blob/1994e814cfc50ca3c69bcce6d0a599d8b3272db7/.claude/skills/ffmpeg/SKILL.md) | Video conversion, audio extraction and compositing | Combine a numbered image sequence and a WAV track into a preview video. |
+| [cmake](https://github.com/mohitmishra786/low-level-dev-skills/blob/92ded2dd7e5bd291ad798571dfca5b226b229a2c/skills/build-systems/cmake/SKILL.md) | C++ targets, dependencies and build configuration | Link a small test program against the installed Jolt library. |
+
+## Optional integrations
+
+**Set these up separately.** The installer does not connect accounts, grant subscriptions or provide a shared interface between these services.
+
+| Integration | Use | Setup |
+|---|---|---|
+| [Remotion for Codex](https://github.com/remotion-dev/codex-plugin) | Create code-driven video compositions, captions and motion graphics. | Add the plugin to Codex and follow its project setup instructions. |
+| [Niagara](https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine) | Author real-time particles such as dust, smoke and sparks. | Check that Niagara is enabled in your Unreal Engine project. |
+| [Suno](https://suno.com/) | Create music and sound variations for a scene. | Connect your Suno account in Codex. Check usage rights for your plan. |
+| [Canva](https://www.canva.com/) | Design thumbnails, title graphics and promotional artwork. | Connect your Canva account in Codex. |
+| ImageGen | Generate or edit reference images, textures and cutouts. | Check image generation availability in your Codex environment. |
+| [Speech](https://github.com/openai/skills/tree/main/skills/.curated/speech) | Turn a script into narration. | Install the speech skill in Codex. |
+| [Transcribe](https://github.com/openai/skills/tree/main/skills/.curated/transcribe) | Convert recorded dialogue to text with optional speaker labels. | Install the transcribe skill in Codex. |
+| [Find Skills](https://skills.sh/vercel-labs/skills/find-skills) | Search for additional community workflows. | Add the skill separately and review new sources before installation. |
+
+Speech and Transcribe use the Python `openai` package and a locally configured `OPENAI_API_KEY` for live requests. Online services may charge for use. Keep credentials and private media out of Git. Review each dependency's license and any asset or service terms before publishing work.
+
+## Verification
+
+~~~powershell
+./Setup.ps1 -VerifyOnly
+./Setup.ps1 -SkillsOnly -VerifyOnly
+~~~
+
+The first command checks the five cached ZIP files and the ten skills. The second checks only the skills. Repeat any custom `-Root` or `-SkillsRoot` used during installation. Verification is read-only and does not launch editors, test accounts, inspect npm packages or rebuild native code.
+
+- **Missing or modified skill** — Back up the affected folder outside the skills directory, then run `./Setup.ps1 -SkillsOnly` to restore the pinned files.
+- **Archive checksum mismatch** — Move the affected ZIP out of the tools folder and rerun setup to download a fresh copy.
+- **Native build** — A successful `-Native` run prints five OK lines for Jolt, ozz, Recast, meshoptimizer and FastNoise. The installer adds the FastNoise DLL folder to PATH for the test process only.
+
+## Repository files
+
+| Files | Purpose |
+|---|---|
+| [Setup.ps1](Setup.ps1) and [Restore-Skills.ps1](Restore-Skills.ps1) | Main installation command and the helper that stages and verifies each skill before copying it into place. |
+| [downloads.json](downloads.json) and [skills.lock.json](skills.lock.json) | Archive URLs, pinned skill revisions and SHA-256 checksums for the five downloads and 18 skill files. |
+| [package.json](package.json) and [package-lock.json](package-lock.json) | Declared Three.js dependency and exact npm resolution used by the installer. |
+| [smoke/CMakeLists.txt](smoke/CMakeLists.txt) and [smoke/main.cpp](smoke/main.cpp) | Build and run a small program that exercises all five native libraries together. |
+| [.gitignore](.gitignore) | Excludes the default tools directory, npm dependencies, environment files and logs from Git. |
