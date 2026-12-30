@@ -21,6 +21,7 @@ $tools = @{
 | Tool | Purpose and verification | Commercial use |
 |---|---|---|
 | [MediaPipe Pose Full v1](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker) | Replaces WHAM for 33 body landmarks. Installs an isolated Python environment and runs inference on a blank frame. No global trajectory, body mesh or joint rotations. | [Apache 2.0 code](https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE) and [explicit v1 model confirmation](https://github.com/google-ai-edge/mediapipe/issues/6306#issuecomment-4673728357). Keep notices and review [Google terms](https://developers.google.com/edge/mediapipe/legal/tos) for metrics and consent. |
+| [MediaPipe Hand Full v1](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker) | Replaces HaMeR for handedness and 21 landmarks per hand. Runs inference on a blank frame. It does not reconstruct a MANO mesh. | Commercial use and redistribution under [Apache 2.0](Apache-2.0.txt). See [model attribution and hashes](MediaPipe.md). |
 | [MPFB](https://extensions.blender.org/add-ons/mpfb/) | Installs or reinstalls version 2.0.18 in Blender's user_default repository. Creates a MakeHuman mesh in memory. Standalone MakeHuman is unnecessary. | [Core assets are CC0](https://static.makehumancommunity.org/about/license.html). MPFB code is GPL. Check each community asset separately. |
 | [Blender Hair Curves](https://docs.blender.org/manual/en/latest/modeling/curves_new/index.html) | Uses Blender's built-in grooming tools. Tests 64 curves on a surface. | [Blender license](https://www.blender.org/about/license/) allows commercial artwork. Respect source asset rights. |
 | [MetaHuman Creator](https://www.metahuman.com/license) | Character authoring. Checks the installed MetaHumanCharacter plugin descriptor. | Covered by Epic's terms. Check applicable fees, asset and use restrictions. |
@@ -29,15 +30,16 @@ $tools = @{
 
 Enable MetaHuman Creator and IK Rig in your own Unreal project when needed. Setup never edits a project or performs cloud rigging. Verification runs Python and Blender checks again without reinstalling. It does not evaluate animation quality or rerun GPU rigging.
 
-## Hand tracking is evaluation only
+## Pose and Hand tracking
 
-[MediaPipe Hand Landmarker v1](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) replaces HaMeR for 21 hand landmarks and handedness. It does not reconstruct a MANO mesh. The SDK license alone does not establish rights for every model. We have no authoritative model-specific commercial confirmation for this exact bundle. Keep it out of commercial work and distribution pending confirmation. If authorized to evaluate, use a separate root.
+`-Characters` installs and checks both trackers. For just the two models and their Python environment, use the existing `-HandModel` shortcut.
 
 ~~~powershell
-./Setup.ps1 -Root 'D:/SDKs/HandEvaluation' -HandModel
+./Setup.ps1 -Root 'D:/SDKs/MotionStudioX' -HandModel
+./Setup.ps1 -Root 'D:/SDKs/MotionStudioX' -HandModel -VerifyOnly
 ~~~
 
-This installs Pose and Hand together without Blender or Unreal. Neither mode downloads WHAM, HaMeR, SMPL or MANO. Existing installations are left intact.
+For an existing installation, run setup once without `-VerifyOnly` to add any missing model and notices. Both modes copy the [Apache license](Apache-2.0.txt), [model credits](MediaPipe.md) and original SDK license and notice to `<Root>/characters/licenses/MediaPipe`. Verification checks these four files and both model hashes. Keep the notices with any redistribution and follow the attribution instructions. Neither mode downloads WHAM, HaMeR, SMPL or MANO.
 
 ## UniRig requirements and scope
 

@@ -35,7 +35,7 @@ Reruns refresh extracted files and reinstall this checkout's npm dependencies. K
 
 ## Character tools
 
-[Character setup and commercial-use notes](characters/README.md) cover MediaPipe Pose, MakeHuman through MPFB, Blender Hair Curves, MetaHuman Creator, IK Retargeter and UniRig. Use `-Characters` for the desktop tools and Pose, and `-UniRig` for the separate NVIDIA environment. These are independent installer modes. The Hand Landmarker model is restricted to a separate opt-in evaluation setup pending license confirmation. No application or game project is created.
+[Character setup and commercial-use notes](characters/README.md) cover MediaPipe Pose and Hand, MakeHuman through MPFB, Blender Hair Curves, MetaHuman Creator, IK Retargeter and UniRig. Use `-Characters` for the desktop tools and both models, and `-UniRig` for the separate NVIDIA environment. These are independent installer modes. Use `-HandModel` for both trackers alone. Setup includes the [MediaPipe licenses and credits](characters/MediaPipe.md). No application or game project is created.
 
 ## Standard tools
 

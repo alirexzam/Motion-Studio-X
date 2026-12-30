@@ -26,21 +26,37 @@ function Restore-Python($name,$extraArgs) {
 if ($Characters -or $HandModel) {
     $google = 'https://storage.googleapis.com/mediapipe-models'
     Confirm-Asset pose_landmarker_full.task "$google/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task" '5134A3AAD27A58B93DA0088D431F366DA362B44E3CCFBE3462B3827A839011B1'
-    if ($HandModel) {
-        Write-Warning 'Hand v1 commercial rights are unconfirmed. Keep this evaluation model out of releases.'
-        Confirm-Asset hand_landmarker.task "$google/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task" 'FBC2A30080C3C557093B5DDFC334698132EB341044CCEE322CCF8BCF3607CDE1'
-    }
+    Confirm-Asset hand_landmarker.task "$google/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task" 'FBC2A30080C3C557093B5DDFC334698132EB341044CCEE322CCF8BCF3607CDE1'
     Restore-Python landmarks @()
-    & "$base/landmarks/Scripts/python.exe" -B "$PSScriptRoot/check.py" $base ([int]$HandModel.IsPresent)
+    $notices = "$base/licenses/MediaPipe"
+    $sdk = "$base/landmarks/Lib/site-packages/mediapipe-1.5.0.dist-info/licenses"
+    $files = @{
+        'Apache-2.0.txt' = "$PSScriptRoot/Apache-2.0.txt"
+        'MediaPipe.md' = "$PSScriptRoot/MediaPipe.md"
+        'SDK-LICENSE.txt' = "$sdk/LICENSE"
+        'SDK-NOTICE.txt' = "$sdk/NOTICE"
+    }
+    if (!$VerifyOnly) { New-Item -ItemType Directory -Force $notices | Out-Null }
+    foreach ($name in $files.Keys) {
+        $source = $files[$name]
+        $dest = "$notices/$name"
+        if (!$VerifyOnly) { Copy-Item -LiteralPath $source -Destination $dest }
+        if (!(Test-Path $dest) -or (Get-FileHash $dest).Hash -ne (Get-FileHash $source).Hash) {
+            throw "Missing or modified $name. Rerun setup without -VerifyOnly."
+        }
+        Write-Host "Verified $name"
+    }
+    & "$base/landmarks/Scripts/python.exe" -B "$PSScriptRoot/check.py" $base
 }
 if ($Characters) {
     $hash = 'c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad'
     Confirm-Asset mpfb.zip "https://extensions.blender.org/download/sha256:$hash/add-on-mpfb-v2.0.18.zip" $hash
     if (!$Blender) { $Blender = 'blender' }
     if (!$VerifyOnly) {
-        & $Blender -b --command extension install-file -r user_default -e "$base/mpfb.zip"
+        & $Blender -b --command extension install-file -r user_default "$base/mpfb.zip"
     }
-    & $Blender -b --python-exit-code 1 -P "$PSScriptRoot/blender.py"
+    $mode = if ($VerifyOnly) { "verify" } else { "install" }
+    & $Blender -b --python-exit-code 1 -P "$PSScriptRoot/blender.py" -- $mode
     if (!$Engine) { throw 'Supply -Engine pointing to the licensed Unreal Engine directory containing Plugins and Binaries.' }
     foreach ($plugin in 'Animation/IKRig/IKRig','MetaHuman/MetaHumanCharacter/MetaHumanCharacter') {
         $path = "$Engine/Plugins/$plugin.uplugin"
