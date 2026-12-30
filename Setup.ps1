@@ -36,8 +36,18 @@ if ($Native -and !$VerifyOnly) {
         Invoke-BuildStep cmake (@('-S',$source,'-B',"$path/build",'-G','Visual Studio 17 2022','-A','x64',"-DCMAKE_INSTALL_PREFIX=$path",'-DCMAKE_POLICY_VERSION_MINIMUM=3.5') + $options)
         Invoke-BuildStep cmake @('--build',"$path/build",'--config','Release','--target','INSTALL','--parallel','2')
     }
-    Install-Library 'jrouwe/JoltPhysics' 'v5.7.0' @('-DTARGET_SAMPLES=OFF','-DTARGET_VIEWER=OFF','-DTARGET_PERFORMANCE_TEST=OFF','-DINTERPROCEDURAL_OPTIMIZATION=OFF')
+    Install-Library 'jrouwe/JoltPhysics' 'v5.7.0' @('-DUSE_STATIC_MSVC_RUNTIME_LIBRARY=OFF','-DTARGET_SAMPLES=OFF','-DTARGET_VIEWER=OFF','-DTARGET_PERFORMANCE_TEST=OFF','-DINTERPROCEDURAL_OPTIMIZATION=OFF')
     Install-Library 'recastnavigation/recastnavigation' 'v1.6.0' @('-DRECASTNAVIGATION_DEMO=OFF','-DRECASTNAVIGATION_TESTS=OFF','-DRECASTNAVIGATION_EXAMPLES=OFF')
-    Install-Library 'guillaumeblanc/ozz-animation' '0.17.0' @('-Dozz_build_samples=OFF','-Dozz_build_howtos=OFF','-Dozz_build_tests=OFF','-Dozz_build_tools=OFF')
+    Install-Library 'guillaumeblanc/ozz-animation' '0.17.0' @('-Dozz_build_msvc_rt_dll=ON','-Dozz_build_samples=OFF','-Dozz_build_howtos=OFF','-Dozz_build_tests=OFF','-Dozz_build_tools=OFF')
     Install-Library 'zeux/meshoptimizer' 'v1.3' @()
+    $test = Join-Path $Root 'verify-build'
+    Invoke-BuildStep cmake @('-S',"$PSScriptRoot/smoke",'-B',$test,'-G','Visual Studio 17 2022','-A','x64',"-DSDK=$($Root.Replace('\','/'))")
+    Invoke-BuildStep cmake @('--build',$test,'--config','Release')
+    $oldPath = $env:PATH
+    try {
+        $env:PATH = "$Root/FastNoise2/FastNoise2/bin;$oldPath"
+        Invoke-BuildStep "$test/Release/check_sdk.exe" @()
+    } finally {
+        $env:PATH = $oldPath
+    }
 }

@@ -20,6 +20,8 @@ For Jolt Physics, Recast Navigation, ozz-animation and meshoptimizer, install CM
 ./Setup.ps1 -Native -Root E:/SDKs/MotionStudioX
 ~~~
 
+The native build targets Windows x64 Release with the dynamic MSVC runtime (/MD). It compiles and runs a single test program against Jolt, Recast, ozz-animation, meshoptimizer and FastNoise2. Expect five OK lines. The test requires the installed FastNoise DLL, which the installer adds to PATH only for the test.
+
 Use a dedicated folder. Reruns refresh extracted files and reinstall this checkout's npm dependencies. To check cached archives without installing, use the same root with -VerifyOnly. Point each project's build configuration to the relevant SDK prefix. For separate copies, choose a different root per project.
 
 ## Account and host setup
