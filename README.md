@@ -36,7 +36,7 @@ Choose one command from the checkout directory.
 
 | Goal | Command | What it does |
 |---|---|---|
-| Set up a creative workstation | `./Setup.ps1` | Installs the six standard tools and 38 Codex skills. |
+| Set up a creative workstation | `./Setup.ps1` | Installs the six standard tools and 42 managed skills. Reports 22 provider skills. |
 | Restore just the skills | `./Setup.ps1 -SkillsOnly` | Restores missing skills for your Codex user across projects. |
 | Use the tools without Codex | `./Setup.ps1 -SkipSkills` | Installs the six standard tools only. |
 | Install markers and camera calibration | `./Setup.ps1 -Markers` | Installs native AprilTag 3, OpenCV ArUco and [camera tools](markers/README.md) in an isolated folder. |
@@ -90,6 +90,20 @@ Install **CMake** and **Visual Studio 2022** with the Desktop development with C
 | [meshoptimizer](https://github.com/zeux/meshoptimizer) | 1.3 | Integrate mesh simplification, vertex reordering and geometry compression into a C++ asset pipeline. The standard install provides the standalone gltfpack command. |
 
 ## Codex skills
+
+The [64-skill dictionary](docs/encyclopedia/15-skills-plugins-and-command-dictionary.md) covers [42 checksum-pinned skills](skills.lock.json) and [22 provider skills](providers.json). For the full set, use PowerShell 7.4+, Git and the Codex CLI in your signed-in Codex profile.
+
+```powershell
+./Setup.ps1 -SkillsOnly -InstallPlugins
+./Setup.ps1 -SkillsOnly -VerifyOnly -RequirePlugins
+```
+
+Omit `-SkillsOnly` to install standard tools too. For a workstation audit, add `-RequirePlugins` to your usual `-VerifyAll` command. Without it missing provider files are reported as INCOMPLETE. Restart Codex to load installed skills.
+
+- The original 38 skills are joined by Speech, Transcribe, Find Skills and [msx-canva-translation](skills/msx-canva-translation/SKILL.md). This last workflow translates supplied copy and checks layouts. It is an original setup kit skill and can work without Canva access.
+- `-InstallPlugins` tries missing providers through the Codex CLI. It registers a pinned [Remotion checkout](https://github.com/remotion-dev/codex-plugin/tree/da3a729b2a7f1d4ee2a139f95cc0047c52b38bff) when needed. Canva, Suno, AudioGen and Video Understanding depend on access to the Codex curated marketplace. If unavailable through the CLI, install or enable them in Codex, then rerun verification. ImageGen comes with supported Codex hosts.
+- Provider checks look for matching SKILL.md names in one cached version per plugin. A cached version can be inactive. Check enablement and connections in Codex before live use. A custom `-SkillsRoot` redirects only the 42 managed skills. Plugins stay in the Codex profile.
+- Speech and Transcribe include OpenAI's Apache 2.0 license files. Find Skills is from [Vercel](https://github.com/vercel-labs/skills/tree/d39719a60cc463f507bec94c362b15b2bdd08a4e) under the [MIT license](third-party/find-skills-LICENSE.txt). Provider packages remain under their respective terms.
 
 Skills give Codex task-specific instructions. Install [Blender](https://www.blender.org/), [FFmpeg](https://ffmpeg.org/) or [CMake](https://cmake.org/) separately to run those programs. The links below open the exact instructions pinned by this installer.
 
@@ -156,7 +170,7 @@ The second command checks the pinned files, discovers all 45 background tools an
 
 ## Optional integrations
 
-**Set these up separately.** The installer does not connect accounts, grant subscriptions or provide a shared interface between these services.
+**Account setup is separate.** The installer does not connect accounts, grant subscriptions or provide a shared interface between these services.
 
 | Integration | Use | Setup |
 |---|---|---|
@@ -164,10 +178,12 @@ The second command checks the pinned files, discovers all 45 background tools an
 | [Niagara](https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine) | Author real-time particles such as dust, smoke and sparks. | Check that Niagara is enabled in your Unreal Engine project. |
 | [Suno](https://suno.com/) | Create music and sound variations for a scene. | Connect your Suno account in Codex. Check usage rights for your plan. |
 | [Canva](https://www.canva.com/) | Design thumbnails, title graphics and promotional artwork. | Connect your Canva account in Codex. |
+| AudioGen | Generate sound effects and ambience. | Enable AudioGen in Codex. |
+| Video Understanding | Analyze footage and timing. | Enable Video Understanding in Codex. |
 | ImageGen | Generate or edit reference images, textures and cutouts. | Check image generation availability in your Codex environment. |
-| [Speech](https://github.com/openai/skills/tree/main/skills/.curated/speech) | Turn a script into narration. | Install the speech skill in Codex. |
-| [Transcribe](https://github.com/openai/skills/tree/main/skills/.curated/transcribe) | Convert recorded dialogue to text with optional speaker labels. | Install the transcribe skill in Codex. |
-| [Find Skills](https://skills.sh/vercel-labs/skills/find-skills) | Search for additional community workflows. | Add the skill separately and review new sources before installation. |
+| [Speech](https://github.com/openai/skills/tree/main/skills/.curated/speech) | Turn a script into narration. | Skill included. Configure the API for live requests. |
+| [Transcribe](https://github.com/openai/skills/tree/main/skills/.curated/transcribe) | Convert recorded dialogue to text with optional speaker labels. | Skill included. Configure the API for live requests. |
+| [Find Skills](https://skills.sh/vercel-labs/skills/find-skills) | Search for additional community workflows. | Skill included. Review new sources before installation. |
 
 Speech and Transcribe use the Python `openai` package and a locally configured `OPENAI_API_KEY` for live requests. Online services may charge for use. Keep credentials and private media out of Git. Review each dependency's license and any asset or service terms before publishing work.
 
@@ -189,7 +205,7 @@ Run from the repository folder. Repeat any custom `-Root`, `-SkillsRoot` and `-U
 ./Setup.ps1 -Native -VerifyOnly
 ~~~
 
-`-VerifyAll` checks all 38 skills, the locked Three.js import, five ZIP checksums and a representative extracted file per ZIP. It also checks native SDK files and runs the compiled smoke test, exercises synthetic marker calibration, runs both MediaPipe models, verifies MPFB in background Blender, reads Unreal plugin descriptors and checks UniRig weights, imports and CUDA availability when those groups are present. Supply `-Engine` for desktop checks and `-Blender` if Blender is outside PATH. Python groups need uv for dependency checks.
+`-VerifyAll` checks 42 managed skills and reports 22 provider skill files, the locked Three.js import, five ZIP checksums and a representative extracted file per ZIP. It also checks native SDK files and runs the compiled smoke test, exercises synthetic marker calibration, runs both MediaPipe models, verifies MPFB in background Blender, reads Unreal plugin descriptors and checks UniRig weights, imports and CUDA availability when those groups are present. Supply `-Engine` for desktop checks and `-Blender` if Blender is outside PATH. Python groups need uv for dependency checks.
 
 Each group reports PASS, FAIL or SKIP. A failure returns a nonzero exit code after the other groups run. Missing optional groups are skipped unless requested. UniRig checks the Blender runtime, wheel metadata and all Python dependencies. Rerun `-UniRig` to upgrade an older installation. Verification runs installed code without installing, rebuilding, opening the camera or testing online accounts. Only verify trusted folders. Use selective checks for standalone installations.
 

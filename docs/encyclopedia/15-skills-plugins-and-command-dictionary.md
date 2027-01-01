@@ -20,7 +20,7 @@ Find a workflow by its goal. A dollar sign names a skill in Codex. Double dashes
 
 Use the [installer instructions](../../README.md#installation) for paths and prerequisites. Runtime options below come from the pinned tool help. Each tool name opens its own illustrated reference.
 
-## All 38 Codex skills
+## 38 core skills
 
 | Keyword | What it means | Example prompt |
 |---|---|---|
@@ -62,6 +62,39 @@ Use the [installer instructions](../../README.md#installation) for paths and pre
 | `$threejs-fundamentals` | Set up a scene, camera and renderer. | Use $threejs-fundamentals to frame my GLB in a Three.js scene and describe the camera settings. |
 | `$threejs-materials` | Configure textures and surface response. | Use $threejs-materials to compare a rough plastic shell and a metal handle under one light. |
 | `$threejs-shaders` | Program GPU effects in GLSL or TSL. | Use $threejs-shaders to animate water ripples with a time uniform. |
+
+## 26 additional skills
+
+[Setup instructions](../../README.md#codex-skills) cover four additional managed skills and 22 provider skills.
+
+| Provider | Skill | Example prompt |
+|---|---|---|
+| Setup | `$speech` | Narrate this title slowly. |
+| Setup | `$transcribe` | Transcribe my interview with speaker labels. |
+| Setup | `$find-skills` | Find skills for lens calibration. |
+| Setup | `$msx-canva-translation` | Translate my Canva poster to French and flag overflow. |
+| system | `$imagegen` | Draw a brushed metal lamp. |
+| remotion | `$remotion-best-practices` | Review the timing of my title sequence. |
+| remotion | `$remotion-captions` | Limit captions to two lines. |
+| remotion | `$remotion-create` | Create a six-second intro. |
+| remotion | `$remotion-docs` | Look up composition sizing. |
+| remotion | `$remotion-elements` | Build a reusable lower third. |
+| remotion | `$remotion-interactivity` | Add playback controls. |
+| remotion | `$remotion-license` | Identify licensing questions for our team. |
+| remotion | `$remotion-maps` | Animate a route from Porto to Lisbon. |
+| remotion | `$remotion-markup` | Describe my layout in markup. |
+| remotion | `$remotion-multimedia` | Sync my intro to music. |
+| remotion | `$remotion-render` | Export a 1080p preview. |
+| remotion | `$remotion-saas` | Plan a render queue. |
+| remotion | `$remotion-studio` | Preview frame 45. |
+| remotion | `$remotion-upgrade` | Review my upgrade steps. |
+| canva | `$canva-apply-brand` | Apply our brand colors. |
+| canva | `$canva-instagram-post` | Design a square launch post. |
+| canva | `$canva-social-media-campaign` | Draft three coordinated posts. |
+| canva | `$canva-thumbnail-maker` | Make a thumbnail readable on mobile. |
+| suno | `$make-a-song` | Compose a slow instrumental. |
+| audiogen | `$generate-audio` | Generate quiet forest ambience. |
+| video-tool | `$video-understanding` | Identify cuts in this clip. |
 
 ## All 45 background tools
 

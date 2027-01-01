@@ -1,0 +1,36 @@
+{
+  "system": [
+    "imagegen"
+  ],
+  "remotion@msx-remotion": [
+    "remotion-best-practices",
+    "remotion-captions",
+    "remotion-create",
+    "remotion-docs",
+    "remotion-elements",
+    "remotion-interactivity",
+    "remotion-license",
+    "remotion-maps",
+    "remotion-markup",
+    "remotion-multimedia",
+    "remotion-render",
+    "remotion-saas",
+    "remotion-studio",
+    "remotion-upgrade"
+  ],
+  "canva@openai-curated-remote": [
+    "canva-apply-brand",
+    "canva-instagram-post",
+    "canva-social-media-campaign",
+    "canva-thumbnail-maker"
+  ],
+  "suno@openai-curated-remote": [
+    "make-a-song"
+  ],
+  "audiogen@openai-curated-remote": [
+    "generate-audio"
+  ],
+  "video-tool@openai-curated-remote": [
+    "video-understanding"
+  ]
+}

@@ -1,4 +1,4 @@
-param([string]$Root, [string]$SkillsRoot, [string]$Uv, [string]$Engine, [string]$Blender,
+param([switch]$RequirePlugins, [string]$Root, [string]$SkillsRoot, [string]$Uv, [string]$Engine, [string]$Blender,
       [switch]$Native, [switch]$Characters, [switch]$HandModel, [switch]$Markers, [switch]$UniRig)
 $ErrorActionPreference = 'Stop'
 $results = [ordered]@{}
@@ -30,6 +30,10 @@ $restore = "$PSScriptRoot/characters/Restore.ps1"
 Invoke-Check 'Skills' $true {
     & "$PSScriptRoot/Restore-Skills.ps1" -Destination $SkillsRoot -Blender $Blender -VerifyOnly
 }
+Invoke-Check 'Provider skill files' $true {
+    & "$PSScriptRoot/Check-Providers.ps1" -Require
+}
+if (!$RequirePlugins -and $results['Provider skill files'] -eq 'FAIL') { $results['Provider skill files'] = 'INCOMPLETE' }
 Invoke-Check 'Three.js and archives' $true {
     & "$PSScriptRoot/Setup.ps1" -Root $Root -SkipSkills -VerifyOnly
 }

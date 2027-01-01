@@ -1,13 +1,15 @@
 #requires -Version 7.4
-param([string]$Root="$PSScriptRoot/.tools", [switch]$Native, [switch]$VerifyOnly, [switch]$VerifyAll,
+param([switch]$InstallPlugins, [switch]$RequirePlugins, [string]$Root="$PSScriptRoot/.tools", [switch]$Native, [switch]$VerifyOnly, [switch]$VerifyAll,
       [switch]$Markers, [switch]$Characters, [switch]$HandModel, [switch]$UniRig, [string]$Blender, [string]$Engine, [string]$Uv="uv",
       [switch]$SkillsOnly, [switch]$SkipSkills,
       [string]$SkillsRoot="$(if ($env:CODEX_HOME) { $env:CODEX_HOME } else { "$HOME/.codex" })/skills")
 $ErrorActionPreference = 'Stop'
 $Root = [IO.Path]::GetFullPath($Root, $PWD.Path)
+if ($InstallPlugins -and ($VerifyOnly -or $VerifyAll)) { throw 'Plugin installation cannot run during verification.' }
+if (($InstallPlugins -or $RequirePlugins) -and ($SkipSkills -or (!$VerifyAll -and ($Characters -or $Markers -or $HandModel -or $UniRig)))) { throw 'Use plugin options with standard setup, SkillsOnly or VerifyAll.' }
 if ($VerifyAll) {
     if ($VerifyOnly -or $SkillsOnly -or $SkipSkills) { throw 'Use -VerifyAll separately from selective checks.' }
-    & "$PSScriptRoot/Verify-All.ps1" -Root $Root -SkillsRoot $SkillsRoot -Uv $Uv -Engine $Engine -Blender $Blender -Native:$Native -Characters:$Characters -HandModel:$HandModel -Markers:$Markers -UniRig:$UniRig
+    & "$PSScriptRoot/Verify-All.ps1" -RequirePlugins:$RequirePlugins -Root $Root -SkillsRoot $SkillsRoot -Uv $Uv -Engine $Engine -Blender $Blender -Native:$Native -Characters:$Characters -HandModel:$HandModel -Markers:$Markers -UniRig:$UniRig
     return
 }
 if ($Characters -and !$Engine) { throw 'Supply -Engine pointing to the Unreal Engine folder containing Plugins and Binaries.' }
@@ -24,6 +26,7 @@ if ($Characters -or $HandModel -or $UniRig) {
 if ($SkillsOnly -and ($Native -or $SkipSkills)) { throw 'Use -SkillsOnly by itself or with -VerifyOnly.' }
 if (!$SkipSkills) {
     & "$PSScriptRoot/Restore-Skills.ps1" -Destination $SkillsRoot -Blender $Blender -VerifyOnly:$VerifyOnly
+    & "$PSScriptRoot/Check-Providers.ps1" -Install:$InstallPlugins -Require:($RequirePlugins -or $InstallPlugins)
 }
 if ($SkillsOnly) { return }
 if (!$VerifyOnly) {

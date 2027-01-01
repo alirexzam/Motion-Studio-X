@@ -1,6 +1,6 @@
 # Motion Studio X · Visual Encyclopedia
 
-**15 chapters · 38 skills · 45 background tools · 445 tool options · 195 selectable values**
+**15 chapters · 64 skills · 45 background tools · 445 tool options · 195 selectable values**
 
 [Open the first chapter](01-getting-started-and-writing-prompts.md) · [Jump to the dictionary](15-skills-plugins-and-command-dictionary.md) · [Download the searchable edition](https://raw.githubusercontent.com/alirexzam/Motion-Studio-X/main/docs/encyclopedia/Motion-Studio-X.html)
 
